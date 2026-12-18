@@ -115,7 +115,7 @@ Dither 效果把画面切成像素块，再用 4×4 Bayer 矩阵作为阈值，�
 ```text
 Add an ASCII / ordered-dither effect to one specific image or video in this
 project, with a live control panel next to it. Use the asset and the place I
-name (an image, a video, or a file path or URL, and the page or section it sits
+name (an <img>, a <video>, or a file path or URL, and the page or section it sits
 in); ask me if I have not named them. Apply the effect to that asset only, in
 place: keep its size, position, rounded corners and anything layered on top of
 it. If the project already has an image or canvas effect pipeline, or slider,
