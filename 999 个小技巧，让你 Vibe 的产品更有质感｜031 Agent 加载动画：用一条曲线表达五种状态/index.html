@@ -1,0 +1,1402 @@
+
+
+<!DOCTYPE html><html lang="zh-CN">
+
+<head><!-- hexo injector head_begin start -->
+<link rel="stylesheet" href="/css/bilicard.css">
+<!-- hexo injector head_begin end -->
+  
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0" theme-name="Stellar" theme-version="2.0.0">
+  <link rel="canonical" href="https://blog.syouiti.com/999 个小技巧，让你 Vibe 的产品更有质感｜031 Agent 加载动画：用一条曲线表达五种状态/" data-stellar-page-meta="">
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title data-stellar-page-meta>031 Agent 加载动画：用一条曲线表达五种状态 - 白上賞一</title>
+  <script data-stellar-script="core">
+    (function () {
+      var key = 'stellar:v2:leftbar-state';
+      var fallback = "expanded";
+      try {
+        var value = localStorage.getItem(key);
+        document.documentElement.dataset.leftbarState = value === 'collapsed' || value === 'expanded' ? value : fallback;
+      } catch (error) {
+        document.documentElement.dataset.leftbarState = fallback;
+      }
+    })();
+  </script>
+
+  <meta name="description" content="让 AI Agent 的加载动画从数学曲线里找灵感：用一条带引导线和拖尾的闭合曲线表达思考、工作、等待、完成与出错，状态之间按弧长逐点形变，并附一份改造 Prompt。" data-stellar-page-meta="">
+<meta property="og:type" content="article" data-stellar-page-meta="">
+<meta property="og:title" content="031 Agent 加载动画：用一条曲线表达五种状态" data-stellar-page-meta="">
+<meta property="og:url" content="https://blog.syouiti.com/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C031%20Agent%20%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81/" data-stellar-page-meta="">
+<meta property="og:site_name" content="白上賞一" data-stellar-page-meta="">
+<meta property="og:description" content="让 AI Agent 的加载动画从数学曲线里找灵感：用一条带引导线和拖尾的闭合曲线表达思考、工作、等待、完成与出错，状态之间按弧长逐点形变，并附一份改造 Prompt。" data-stellar-page-meta="">
+<meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png" data-stellar-page-meta="">
+<meta property="article:author" content="白上賞一「しらかみしょういち」" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-12-15T01:00:00.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-15T01:00:00.000Z" data-stellar-page-meta="">
+<meta property="article:tag" content="AI Agent" data-stellar-page-meta="">
+<meta property="article:tag" content="Canvas" data-stellar-page-meta="">
+<meta property="article:tag" content="交互设计" data-stellar-page-meta="">
+<meta property="article:tag" content="加载动画" data-stellar-page-meta="">
+<meta property="article:tag" content="动效" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary" data-stellar-page-meta="">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png" data-stellar-page-meta="">
+<meta name="twitter:creator" content="@Syou1Ti" data-stellar-page-meta=""><meta name="twitter:title" content="031 Agent 加载动画：用一条曲线表达五种状态" data-stellar-page-meta="">
+  
+  
+  <meta name="keywords" content="交互设计,AI Agent,加载动画,Canvas,动效" data-stellar-page-meta="">
+
+  <!-- feed -->
+  
+    
+
+    
+      
+        <link rel="alternate" href="/atom.xml" title="白上賞一" type="application/atom+xml">
+      
+    
+  
+
+  <link rel="preload" href="/css/main.css?v=2.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=2.0.0">
+  <style>:root{--text-loading:"正在加载";--text-loading-error:"加载失败，请稍后重试。"}</style>
+
+
+  
+    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png">
+  
+
+  
+
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"白上賞一「しらかみしょういち」","sameAs":[],"image":"https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png"},"dateCreated":"2026-12-15T01:00:00+00:00","dateModified":"2026-12-15T01:00:00+00:00","datePublished":"2026-12-15T01:00:00+00:00","description":"大多数 AI Agent 界面，所有阶段共用一个转圈图标。\n思考在转，调用工具也在转，等你确认还在转，出错之后换成一个红叉——用户看不出它到底在干什么，是在忙、在等你，还是已经卡住了。\n这一期的思路有点不一样：跳出产品本身，去数学曲线、物理和天体运动里找灵感。几百年来，物理、化学、建筑、天文领域的人们提炼出了许多有趣的图形与运动轨迹：它们往往由几条简单的规则生成，却很少重复；又因为遵循着宇宙...","headline":"031 Agent 加载动画：用一条曲线表达五种状态","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.syouiti.com/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C031%20Agent%20%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81/"},"publisher":{"@type":"Organization","name":"白上賞一「しらかみしょういち」","sameAs":[],"image":"https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png","logo":{"@type":"ImageObject","url":"https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png"}},"url":"https://blog.syouiti.com/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C031%20Agent%20%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"交互设计, AI Agent, 加载动画, Canvas, 动效","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
+  <link rel="stylesheet" href="/css/stellar-overrides.css?v=20261102-agent-covers">
+
+  <link rel="stylesheet" href="/css/stellar-icons.css?v=ca746a9b39366bc3">
+  <link rel="preload" as="script" href="/js/stellar-icons.js?v=2a11bebd1b4bc4d3">
+  
+  
+</head>
+<body data-page-type="content" data-page-layout="post" data-article-style="tech"><div data-stellar-runtime-region id="site-cover" class="site-cover"></div><div class="site-shell" id="start" data-regions="leftbar rightbar"><div class="site-workspace">
+<aside data-stellar-runtime-region id="leftbar-region" class="site-region site-region--leftbar" data-region="leftbar" aria-label="Leftbar"><div class="site-region__surface ui-surface"><div class="site-region__decoration" aria-hidden="true"></div><div class="site-region__viewport"><header class="site-region__header site-region__zone site-region__zone--top">
+    <div class="widget-instance widget-instance--brand" data-widget-id="leftbar:fixed:brand" data-presentation="leftbar" data-leftbar-rail>
+<header class="brand-header brand-header--regular brand-header--site"><div class="brand-wrap"><a class="brand-image brand-image--avatar" href="&#x2F;"><img no-lazy src="https:&#x2F;&#x2F;cdn.jsdelivr.net&#x2F;gh&#x2F;sy0u1ti&#x2F;picx-images-hosting@master&#x2F;image.6t736trr6e.png" alt="" onerror="this.onerror&#x3D;null;this.src&#x3D;&quot;&#x2F;images&#x2F;stellar-error.491ee870f4940739.svg&quot;"></a><a class="brand-title" href="&#x2F;"><div class="brand-name">白上賞一</div><div class="brand-tagline cap">运气永在身🎲 | 就爱瞎折腾💯</div></a><div class="brand-stats data-service ds-ghinfo" data-api="https:&#x2F;&#x2F;api.github.com&#x2F;users&#x2F;sy0u1ti"><a class="brand-stat ui-interactive card-hover card-hover--spotlight" target="_blank" rel="noopener" href="https:&#x2F;&#x2F;github.com&#x2F;sy0u1ti?tab&#x3D;followers"><span class="brand-stat__value" type="text" id="followers"></span><span class="brand-stat__label">followers</span></a><a class="brand-stat ui-interactive card-hover card-hover--spotlight" target="_blank" rel="noopener" href="https:&#x2F;&#x2F;github.com&#x2F;sy0u1ti?tab&#x3D;following"><span class="brand-stat__value" type="text" id="following"></span><span class="brand-stat__label">following</span></a><a class="brand-stat ui-interactive card-hover card-hover--spotlight" target="_blank" rel="noopener" href="https:&#x2F;&#x2F;github.com&#x2F;sy0u1ti?tab&#x3D;repositories"><span class="brand-stat__value" type="text" id="public_repos"></span><span class="brand-stat__label">repos</span></a></div></div><div class="brand-search">
+
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<button class="ui-collection__item ui-interactive card-hover card-hover--spotlight search-trigger has-hover-surface" type="button" title="搜索" aria-label="搜索" data-shell-action="open-search" data-search-instance="leftbar-brand-search" data-search-domain="topic:vibe-product-quality" data-search-domain-label="999 个小技巧，让你 Vibe 的产品更有质感" data-search-domain-blog="true">
+  
+  <span class="ui-icon"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">搜索</span>
+      
+      
+    </span>
+  
+  <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+
+  
+</button>
+
+  
+</div>
+
+
+</div></header>
+</div>
+  </header>
+  <div class="site-region__body site-region__zone site-region__zone--body">
+    <div class="widget-instance widget-instance--menu" data-widget-id="leftbar:fixed:menu" data-presentation="leftbar" data-leftbar-rail>
+
+
+<nav class="menu dis-select">
+<div class="ui-collection" data-layout="grid" data-variant="nav" data-density="auto" style="--ui-columns:2">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active is-themed" href="&#x2F;" title="首页" aria-current="page" style="--item-theme:#3B82F6;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M9.163 2.819c1.671-1.09 3.864-1.09 5.536 0l5.882 3.839A3.25 3.25 0 0 1 22 9.38v8.87A3.75 3.75 0 0 1 18.25 22h-1.5A2.75 2.75 0 0 1 14 19.25v-3.5a1.75 1.75 0 0 0-1.75-1.75h-1.5A1.75 1.75 0 0 0 9 15.75v3.5A2.75 2.75 0 0 1 6.25 22h-1.5A3.75 3.75 0 0 1 1 18.25V9.38a3.25 3.25 0 0 1 1.419-2.722z" opacity=".5"/><path fill="currentColor" d="M10.25 15.75c0-.414.336-.75.75-.75h2c.414 0 .75.336.75.75v3.5c0 .69.56 1.25 1.25 1.25h1.5c1.243 0 2.25-1.007 2.25-2.25V9.38a1.75 1.75 0 0 0-.764-1.466l-5.882-3.838a2.535 2.535 0 0 0-2.784 0L3.438 7.914A1.75 1.75 0 0 0 2.674 9.38v8.87c0 1.243 1.007 2.25 2.25 2.25h1.5c.69 0 1.25-.56 1.25-1.25z"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">首页</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;archives&#x2F;" title="归档" style="--item-theme:#10B981;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h18v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" opacity=".5"/><path fill="currentColor" d="M2 5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm7 8a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2z"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">归档</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;categories&#x2F;" title="分类" style="--item-theme:#F59E0B;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9.5V18a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V9.5z" opacity=".5"/><path fill="currentColor" d="M2 7.5A3.5 3.5 0 0 1 5.5 4h3.086a2 2 0 0 1 1.414.586L11.414 6H18.5A3.5 3.5 0 0 1 22 9.5v.5H2z"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">分类</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;tags&#x2F;" title="标签" style="--item-theme:#EC4899;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="m14.092 10.75l-.75 2.5H9.908l.75-2.5z"/><path fill="currentColor" fill-rule="evenodd" d="M3.464 3.464C2 4.93 2 7.286 2 12s0 7.071 1.464 8.535C4.93 22 7.286 22 12 22s7.071 0 8.535-1.465C22 19.072 22 16.714 22 12s0-7.071-1.465-8.536C19.072 2 16.714 2 12 2S4.929 2 3.464 3.464m7.752 2.818a.75.75 0 0 1 .502.934l-.61 2.034h3.434l.74-2.465a.75.75 0 0 1 1.436.43l-.61 2.035H18a.75.75 0 0 1 0 1.5h-2.342l-.75 2.5H17a.75.75 0 0 1 0 1.5h-2.542l-.74 2.465a.75.75 0 0 1-1.436-.43l.61-2.035H9.458l-.74 2.465a.75.75 0 1 1-1.436-.43l.61-2.035H6a.75.75 0 0 1 0-1.5h2.342l.75-2.5H7a.75.75 0 0 1 0-1.5h2.542l.74-2.465a.75.75 0 0 1 .934-.503" clip-rule="evenodd"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">标签</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;bangumis&#x2F;" title="番剧" style="--item-theme:#8B5CF6;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 10.5V18a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4v-7.5z" opacity=".5"/><path fill="currentColor" d="M18 2a4 4 0 0 1 4 4v3H2V6a4 4 0 0 1 4-4zm-9.354 2l-2 3h2.384l2-3zm4.5 0l-2 3h2.384l2-3z"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">番剧</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;topic&#x2F;" title="专栏" style="--item-theme:#06B6D4;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.879 2.879C5 3.757 5 5.172 5 8v8c0 2.828 0 4.243.879 5.121C6.757 22 8.172 22 11 22h2c2.828 0 4.243 0 5.121-.879C19 20.243 19 18.828 19 16V8c0-2.828 0-4.243-.879-5.121C17.243 2 15.828 2 13 2h-2c-2.828 0-4.243 0-5.121.879M8.25 17a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75M9 12.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zM8.25 9A.75.75 0 0 1 9 8.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 9" clip-rule="evenodd"/><path fill="currentColor" d="M5.235 4.058C5 4.941 5 6.177 5 8v8c0 1.823 0 3.058.235 3.942L5 19.924c-.975-.096-1.631-.313-2.121-.803C2 18.243 2 16.828 2 14v-4c0-2.829 0-4.243.879-5.121c.49-.49 1.146-.707 2.121-.803zm13.53 15.884C19 19.058 19 17.822 19 16V8c0-1.823 0-3.059-.235-3.942l.235.018c.975.096 1.631.313 2.121.803C22 5.757 22 7.17 22 9.999v4c0 2.83 0 4.243-.879 5.122c-.49.49-1.146.707-2.121.803z" opacity=".5"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">专栏</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div>
+
+</nav>
+
+</div>
+    <div class="widgets widget-stack widget-stack--leftbar widget-stack--body"><div class="widget-instance widget-instance--related" data-widget-id="leftbar:0:related" data-presentation="leftbar" data-leftbar-rail>
+
+<widget class="widget-wrapper related-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">专栏：999 个小技巧，让你 Vibe 的产品更有质感</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C033%20%E5%A4%8D%E6%9D%82%E5%86%85%E5%AE%B9%E7%9A%84%204%20%E4%B8%AA%E5%B8%83%E5%B1%80%E6%8A%80%E5%B7%A7%EF%BC%9A%E8%AE%A9%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%95%8C%E9%9D%A2%E6%98%BE%E5%87%BA%E7%BB%93%E6%9E%84&#x2F;" title="033 复杂内容的 4 个布局技巧：让拥挤的界面显出结构">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">033 复杂内容的 4 个布局技巧：让拥挤的界面显出结构</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C032%20%E6%BB%9A%E5%8A%A8%E6%9D%A1%EF%BC%9A%E7%BB%86%E3%80%81%E9%9D%99%E3%80%81%E6%9C%89%E7%94%A8%E7%9A%84%206%20%E4%B8%AA%E8%AE%BE%E8%AE%A1%E7%BB%86%E8%8A%82&#x2F;" title="032 滚动条：细、静、有用的 6 个设计细节">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">032 滚动条：细、静、有用的 6 个设计细节</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C031%20Agent%20%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81&#x2F;" title="031 Agent 加载动画：用一条曲线表达五种状态" aria-current="page">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">031 Agent 加载动画：用一条曲线表达五种状态</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C030%20%E6%B5%81%E5%BC%8F%E6%96%87%E5%AD%97%EF%BC%9A%E8%AE%A9%20AI%20%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%80%E6%AE%B5%E6%AE%B5%E9%95%BF%E5%87%BA%E6%9D%A5&#x2F;" title="030 流式文字：让 AI 的回答一段段长出来">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">030 流式文字：让 AI 的回答一段段长出来</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C029%20%E5%86%85%E5%AE%B9%E6%94%BE%E4%B8%8D%E4%B8%8B%EF%BC%9A%E5%85%88%E8%AE%A9%E5%B8%83%E5%B1%80%E8%AE%A9%E8%B7%AF%EF%BC%8C%E6%9C%80%E5%90%8E%E6%89%8D%E6%88%AA%E6%96%AD&#x2F;" title="029 内容放不下：先让布局让路，最后才截断">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">029 内容放不下：先让布局让路，最后才截断</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C028%20%E6%B6%88%E9%99%A4%E5%B8%83%E5%B1%80%E5%81%8F%E7%A7%BB%EF%BC%9A%E8%AE%A9%E5%85%83%E7%B4%A0%E5%9C%A8%E6%AF%8F%E4%B8%AA%E7%8A%B6%E6%80%81%E4%B8%8B%E5%8D%A0%E5%90%8C%E6%A0%B7%E7%9A%84%E4%BD%8D%E7%BD%AE&#x2F;" title="028 消除布局偏移：让元素在每个状态下占同样的位置">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">028 消除布局偏移：让元素在每个状态下占同样的位置</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C027%20%E5%85%A5%E5%9C%BA%E5%8A%A8%E6%95%88%EF%BC%9A%E8%AE%A9%E5%85%83%E7%B4%A0%E6%9D%A5%E5%BE%97%E6%9B%B4%E7%B2%BE%E8%87%B4&#x2F;" title="027 入场动效：让元素来得更精致">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">027 入场动效：让元素来得更精致</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C026%20%E6%B5%AE%E5%B1%82%E9%81%BF%E8%AE%A9%EF%BC%9A%E8%AE%A9%E8%8F%9C%E5%8D%95%E3%80%81%E5%BC%B9%E7%AA%97%E5%92%8C%E6%8F%90%E7%A4%BA%E9%83%BD%E4%B8%8D%E5%87%BA%E7%95%8C&#x2F;" title="026 浮层避让：让菜单、弹窗和提示都不出界">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">026 浮层避让：让菜单、弹窗和提示都不出界</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C025%20%E6%82%AC%E5%81%9C%E5%BB%B6%E6%97%B6%EF%BC%9A%E8%AE%A9%E6%82%AC%E5%81%9C%E4%B8%8E%E5%88%87%E6%8D%A2%E6%9B%B4%E4%BA%BA%E6%80%A7%E5%8C%96&#x2F;" title="025 悬停延时：让悬停与切换更人性化">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">025 悬停延时：让悬停与切换更人性化</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C024%20%E7%A7%BB%E5%8A%A8%E7%AB%AF%E7%BD%91%E9%A1%B5%E9%80%82%E9%85%8D%E7%9A%84%204%20%E4%B8%AA%E7%BB%86%E8%8A%82&#x2F;" title="024 移动端网页适配的 4 个细节">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">024 移动端网页适配的 4 个细节</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C023%20%E7%A9%BA%E7%8A%B6%E6%80%81%E7%9A%84%E4%B8%89%E7%A7%8D%E7%94%BB%E6%B3%95&#x2F;" title="023 空状态的三种画法">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">023 空状态的三种画法</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C022%20%E6%99%AF%E6%B7%B1%E7%8E%AF%E5%BD%A2%E5%8D%A1%E7%89%87%E4%B8%8E%E6%B5%81%E4%BD%93%E6%B8%90%E5%8F%98&#x2F;" title="022 景深环形卡片与流体渐变">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">022 景深环形卡片与流体渐变</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C021%20%E5%BC%80%E5%85%B3%E3%80%81%E5%A4%8D%E9%80%89%E6%A1%86%E3%80%81%E5%8D%95%E9%80%89%E5%92%8C%E4%B8%8B%E6%8B%89&#x2F;" title="021 开关、复选框、单选和下拉：怎么选？">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">021 开关、复选框、单选和下拉：怎么选？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C020%20%E5%8D%A1%E7%89%87%E6%BB%9A%E5%8A%A8%EF%BC%9A%E8%AE%A9%E9%A1%B5%E9%9D%A2%E8%BF%90%E5%8A%A8%E8%B7%9F%E7%9D%80%E6%BB%9A%E5%8A%A8%E4%BD%8D%E7%BD%AE%E8%B5%B0&#x2F;" title="020 卡片滚动：让页面运动跟着滚动位置走">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">020 卡片滚动：让页面运动跟着滚动位置走</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C019%20%E9%95%AD%E5%B0%84%E5%8D%A1%E7%89%87%EF%BC%9A%E8%AE%A9%E5%80%BE%E6%96%9C%E3%80%81%E5%85%89%E4%B8%8E%E5%8E%9A%E5%BA%A6%E7%BB%9F%E4%B8%80&#x2F;" title="019 镭射卡片：让倾斜、光与厚度统一">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">019 镭射卡片：让倾斜、光与厚度统一</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C018%20%E7%AD%89%E5%BE%85%E7%8A%B6%E6%80%81%EF%BC%9A%E5%85%88%E5%88%A4%E6%96%AD%E7%94%A8%E6%88%B7%E8%A6%81%E7%AD%89%E5%A4%9A%E4%B9%85&#x2F;" title="018 等待状态：先判断用户要等多久">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">018 等待状态：先判断用户要等多久</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C017%20Toast%20%E4%B8%8E%20Notification%EF%BC%9A%E5%85%88%E5%88%A4%E6%96%AD%E4%BA%8B%E4%BB%B6%E5%BD%92%E8%B0%81&#x2F;" title="017 Toast 与 Notification：先判断事件归谁">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">017 Toast 与 Notification：先判断事件归谁</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C016%20%E8%BF%9E%E7%BB%AD%E6%80%A7%EF%BC%9A%E8%AE%A9%E7%95%8C%E9%9D%A2%E9%A1%BA%E7%9D%80%E7%94%A8%E6%88%B7%E5%8A%A8%E4%BD%9C%E8%BF%87%E6%B8%A1&#x2F;" title="016 连续性：让界面顺着用户动作过渡">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">016 连续性：让界面顺着用户动作过渡</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C015%20%E5%88%A0%E9%99%A4%E5%8A%A8%E6%95%88%EF%BC%9A%E8%AE%A9%E5%85%83%E7%B4%A0%E7%A6%BB%E5%9C%BA%E4%B9%9F%E4%BC%A0%E9%80%92%E5%9B%A0%E6%9E%9C&#x2F;" title="015 删除动效：让元素离场也传递因果">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">015 删除动效：让元素离场也传递因果</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C014%20%E5%86%B2%E5%87%BB%E6%B3%A2%E5%85%89%E7%8E%AF%EF%BC%9A%E8%AE%A9%E5%85%89%E7%9C%9F%E6%AD%A3%E6%89%AD%E6%9B%B2%E9%A1%B5%E9%9D%A2&#x2F;" title="014 冲击波光环：让光真正扭曲页面">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">014 冲击波光环：让光真正扭曲页面</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C013%20%E6%B6%88%E6%81%AF%E6%B0%94%E6%B3%A1%EF%BC%9A%E8%AE%A9%E6%9D%90%E8%B4%A8%E5%86%B3%E5%AE%9A%E5%8A%A8%E6%95%88&#x2F;" title="013 消息气泡：让材质决定动效">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">013 消息气泡：让材质决定动效</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C012%20%E5%8A%A8%E7%94%BB%E8%8A%82%E5%A5%8F%EF%BC%9A%E4%B8%8D%E5%90%8C%E5%8A%A8%E4%BD%9C%EF%BC%8C%E4%B8%8D%E5%90%8C%E6%9B%B2%E7%BA%BF&#x2F;" title="012 动画节奏：不同动作，不同曲线">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">012 动画节奏：不同动作，不同曲线</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C011%20%E6%B6%B2%E6%80%81%E7%8E%BB%E7%92%83%EF%BC%9A%E5%88%AB%E5%8F%AA%E5%81%9A%E4%B8%80%E5%B1%82%E6%A8%A1%E7%B3%8A&#x2F;" title="011 液态玻璃：别只做一层模糊">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">011 液态玻璃：别只做一层模糊</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C010%20%E6%8F%90%E7%A4%BA%E3%80%81%E7%A1%AE%E8%AE%A4%E4%B8%8E%E8%A1%A8%E5%8D%95%EF%BC%9A%E6%B5%AE%E5%B1%82%E6%80%8E%E4%B9%88%E9%80%89&#x2F;" title="010 提示、确认与表单：浮层怎么选">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">010 提示、确认与表单：浮层怎么选</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C009%20Wiki%20%E5%B8%83%E5%B1%80%EF%BC%9A%E6%A1%8C%E9%9D%A2%E4%B8%8E%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%85%BC%E9%A1%BE&#x2F;" title="009 Wiki 布局：桌面与移动端兼顾">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">009 Wiki 布局：桌面与移动端兼顾</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C008%20%E8%AE%A9%E6%96%87%E5%AD%97%E6%8E%92%E7%89%88%E6%9B%B4%E9%A1%BA%E7%9C%BC&#x2F;" title="008 让文字排版更顺眼">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">008 让文字排版更顺眼</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C007%20%E5%83%8F%E4%B9%A6%E4%B8%80%E6%A0%B7%E7%BF%BB%E5%BC%80%E7%9A%84%E5%8D%A1%E7%89%87&#x2F;" title="007 像书一样翻开的卡片">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">007 像书一样翻开的卡片</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C006%20%E6%9B%B4%E7%81%B5%E5%8A%A8%E7%9A%84%E6%8B%96%E6%8B%BD%E6%8E%92%E5%BA%8F&#x2F;" title="006 更灵动的拖拽排序">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">006 更灵动的拖拽排序</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C005%20%E9%80%92%E8%BF%9B%E5%BC%8F%E5%9C%86%E8%A7%92%E4%B8%8E%E8%BF%9E%E7%BB%AD%E6%9B%B2%E7%8E%87&#x2F;" title="005 递进式圆角与连续曲率圆角">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">005 递进式圆角与连续曲率圆角</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C004%20%E5%89%83%E5%88%80%E6%B3%95%E5%88%99&#x2F;" title="004 剃刀法则：如果不需要，就移除">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">004 剃刀法则：如果不需要，就移除</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C003%20Dither%20%E4%B8%8E%20ASCII%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%95%88%E6%9E%9C&#x2F;" title="003 Dither 与 ASCII 参数化效果">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">003 Dither 与 ASCII 参数化效果</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C002%20%E7%BA%A7%E8%81%94%E8%8F%9C%E5%8D%95%E7%9A%84%E7%A8%B3%E5%AE%9A%E5%8C%BA&#x2F;" title="002 级联菜单：让子菜单不“跑丢”">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">002 级联菜单：让子菜单不“跑丢”</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C001%20%E6%8B%9F%E7%89%A9%E6%8C%89%E9%92%AE%E7%9A%84%E7%82%B9%E5%87%BB%E9%87%8D%E9%87%8F&#x2F;" title="001 拟物按钮：让点击有重量">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">001 拟物按钮：让点击有重量</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div><div class="widget-instance widget-instance--recent" data-widget-id="leftbar:1:recent" data-presentation="leftbar">
+
+<widget class="widget-wrapper slide-up recent-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">最近更新</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;202%E4%B8%AD%E5%9B%BD%E5%9B%BD%E5%86%85%E8%87%B3%E5%9B%BD%E9%99%85%E9%AA%A8%E5%B9%B2%E7%BA%BF%E8%B7%AF%E6%95%B4%E7%90%86&#x2F;" title="中国各大运营商国际出海骨干网全解析 (163 &#x2F; CN2 &#x2F; 4837 &#x2F; 9929 &#x2F; CMI)">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">中</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">中国各大运营商国际出海骨干网全解析 (163 / CN2 / 4837 / 9929 / CMI)</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C033%20%E5%A4%8D%E6%9D%82%E5%86%85%E5%AE%B9%E7%9A%84%204%20%E4%B8%AA%E5%B8%83%E5%B1%80%E6%8A%80%E5%B7%A7%EF%BC%9A%E8%AE%A9%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%95%8C%E9%9D%A2%E6%98%BE%E5%87%BA%E7%BB%93%E6%9E%84&#x2F;" title="033 复杂内容的 4 个布局技巧：让拥挤的界面显出结构">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">033 复杂内容的 4 个布局技巧：让拥挤的界面显出结构</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C032%20%E6%BB%9A%E5%8A%A8%E6%9D%A1%EF%BC%9A%E7%BB%86%E3%80%81%E9%9D%99%E3%80%81%E6%9C%89%E7%94%A8%E7%9A%84%206%20%E4%B8%AA%E8%AE%BE%E8%AE%A1%E7%BB%86%E8%8A%82&#x2F;" title="032 滚动条：细、静、有用的 6 个设计细节">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">032 滚动条：细、静、有用的 6 个设计细节</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C031%20Agent%20%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81&#x2F;" title="031 Agent 加载动画：用一条曲线表达五种状态">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">031 Agent 加载动画：用一条曲线表达五种状态</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C030%20%E6%B5%81%E5%BC%8F%E6%96%87%E5%AD%97%EF%BC%9A%E8%AE%A9%20AI%20%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%80%E6%AE%B5%E6%AE%B5%E9%95%BF%E5%87%BA%E6%9D%A5&#x2F;" title="030 流式文字：让 AI 的回答一段段长出来">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">030 流式文字：让 AI 的回答一段段长出来</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C029%20%E5%86%85%E5%AE%B9%E6%94%BE%E4%B8%8D%E4%B8%8B%EF%BC%9A%E5%85%88%E8%AE%A9%E5%B8%83%E5%B1%80%E8%AE%A9%E8%B7%AF%EF%BC%8C%E6%9C%80%E5%90%8E%E6%89%8D%E6%88%AA%E6%96%AD&#x2F;" title="029 内容放不下：先让布局让路，最后才截断">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">029 内容放不下：先让布局让路，最后才截断</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C028%20%E6%B6%88%E9%99%A4%E5%B8%83%E5%B1%80%E5%81%8F%E7%A7%BB%EF%BC%9A%E8%AE%A9%E5%85%83%E7%B4%A0%E5%9C%A8%E6%AF%8F%E4%B8%AA%E7%8A%B6%E6%80%81%E4%B8%8B%E5%8D%A0%E5%90%8C%E6%A0%B7%E7%9A%84%E4%BD%8D%E7%BD%AE&#x2F;" title="028 消除布局偏移：让元素在每个状态下占同样的位置">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">028 消除布局偏移：让元素在每个状态下占同样的位置</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C027%20%E5%85%A5%E5%9C%BA%E5%8A%A8%E6%95%88%EF%BC%9A%E8%AE%A9%E5%85%83%E7%B4%A0%E6%9D%A5%E5%BE%97%E6%9B%B4%E7%B2%BE%E8%87%B4&#x2F;" title="027 入场动效：让元素来得更精致">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">027 入场动效：让元素来得更精致</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C026%20%E6%B5%AE%E5%B1%82%E9%81%BF%E8%AE%A9%EF%BC%9A%E8%AE%A9%E8%8F%9C%E5%8D%95%E3%80%81%E5%BC%B9%E7%AA%97%E5%92%8C%E6%8F%90%E7%A4%BA%E9%83%BD%E4%B8%8D%E5%87%BA%E7%95%8C&#x2F;" title="026 浮层避让：让菜单、弹窗和提示都不出界">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">026 浮层避让：让菜单、弹窗和提示都不出界</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C025%20%E6%82%AC%E5%81%9C%E5%BB%B6%E6%97%B6%EF%BC%9A%E8%AE%A9%E6%82%AC%E5%81%9C%E4%B8%8E%E5%88%87%E6%8D%A2%E6%9B%B4%E4%BA%BA%E6%80%A7%E5%8C%96&#x2F;" title="025 悬停延时：让悬停与切换更人性化">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">025 悬停延时：让悬停与切换更人性化</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div></div>
+  </div>
+  <footer class="site-region__footer">
+    <div class="site-region__footer-actions"><div class="widget-instance widget-instance--actions" data-widget-id="leftbar:fixed:actions" data-presentation="leftbar">
+<div class="region-actions social-wrap ui-collection" data-layout="inline" data-variant="nav" data-density="compact"><button type="button" class="social ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" title="切换明暗主题" aria-label="切换明暗主题" onclick="setColorScheme(document.documentElement.getAttribute(&#39;data-theme&#39;) &#x3D;&#x3D;&#x3D; &#39;dark&#39; ? &#39;light&#39; : &#39;dark&#39;)"><span class="ui-icon"><svg class="icon" viewBox="0 0 1 1" data-icon="default:theme" aria-hidden="true"></svg></span></button></div>
+</div></div>
+    <div class="site-region__system ui-collection" data-layout="inline" data-variant="nav" data-density="compact">
+      <div class="site-region__settings"><div class="widget-instance widget-instance--settings" data-widget-id="leftbar:fixed:settings" data-presentation="leftbar" data-leftbar-rail>
+<a class="settings-widget ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;settings&#x2F;" data-profile-provider="giscus" data-profile-identity-enabled="false" data-profile-fallback-avatar="https:&#x2F;&#x2F;gcore.jsdelivr.net&#x2F;gh&#x2F;cdn-x&#x2F;placeholder@1.0.12&#x2F;avatar&#x2F;round&#x2F;3442075.svg" data-settings-placement="leftbar" data-settings-label="设置" aria-label="设置" title="设置">
+  <span class="settings-widget__avatar" aria-hidden="true">
+    <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"/><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"/></g></svg></span>
+  </span>
+  <span class="settings-widget__name ui-collection__title">设置</span>
+</a>
+</div></div>
+      <button type="button" class="leftbar-state-toggle ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" aria-label="Collapse leftbar" aria-expanded="true" data-shell-action="toggle-leftbar"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.172 4.172C2 5.343 2 7.229 2 11v2c0 3.771 0 5.657 1.172 6.828S6.229 21 10 21h5V3h-5C6.229 3 4.343 3 3.172 4.172" clip-rule="evenodd" opacity=".5"/><path fill="currentColor" d="M5.5 9.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm1 4a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5zM22 13v-2c0-3.771 0-5.657-1.172-6.828c-.974-.975-3.192-1.139-5.828-1.166v17.988c2.636-.027 4.854-.191 5.828-1.166C22 18.657 22 16.771 22 13"/></svg></span></button>
+    </div>
+  </footer></div></div></aside>
+<main data-stellar-runtime-region class="site-main" id="main">
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top">
+  <div class="content">
+    
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" id="menu" href="/topic/">专栏</a><span class="sep"></span><a class="cap breadcrumb" id="proj" href="/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C033%20%E5%A4%8D%E6%9D%82%E5%86%85%E5%AE%B9%E7%9A%84%204%20%E4%B8%AA%E5%B8%83%E5%B1%80%E6%8A%80%E5%B7%A7%EF%BC%9A%E8%AE%A9%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%95%8C%E9%9D%A2%E6%98%BE%E5%87%BA%E7%BB%93%E6%9E%84/">999 个小技巧，让你 Vibe 的产品更有质感</a>
+</div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-15T01:00:00.000Z">2026-12-15</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-15T01:00:00.000Z">2026-12-15</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>031 Agent 加载动画：用一条曲线表达五种状态</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><p>大多数 AI Agent 界面，所有阶段共用一个转圈图标。</p>
+<p>思考在转，调用工具也在转，等你确认还在转，出错之后换成一个红叉——用户看不出它到底在干什么，是在忙、在等你，还是已经卡住了。</p>
+<p>这一期的思路有点不一样：<strong>跳出产品本身，去数学曲线、物理和天体运动里找灵感</strong>。几百年来，物理、化学、建筑、天文领域的人们提炼出了许多有趣的图形与运动轨迹：它们往往由几条简单的规则生成，却很少重复；又因为遵循着宇宙的规律，看起来和谐而有秩序。这恰好贴合 Agent 的运作方式——<strong>从无序到有序</strong>。</p>
+<p>比如洛伦兹吸引子：轨迹从混乱收敛为环结，再变成单环，正好对应思考、工作与等待。</p>
+<h2 id="1-五种状态，一条曲线"><a href="#1-五种状态，一条曲线" class="headerlink" title="1. 五种状态，一条曲线"></a>1. 五种状态，一条曲线</h2><p>整个加载器只有一条闭合曲线：整条画出来、淡淡的作为引导线，上面有一个“头部”在跑。状态变化时，改变的不是图标，而是这条曲线的<strong>参数、速度和自转</strong>。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+<th>曲线表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>思考 Thinking</strong></td>
+<td>模型在动手前推理</td>
+<td>家族里最安静的形状，以步行般的速度走</td>
+</tr>
+<tr>
+<td><strong>工作 Working</strong></td>
+<td>工具在跑、读写文件、跑测试</td>
+<td>更忙的形状，更快，常常在转</td>
+</tr>
+<tr>
+<td><strong>等待 Waiting</strong></td>
+<td>需要你确认、回答、选择，或在排队</td>
+<td>最简单的形状，很慢，引导线更淡</td>
+</tr>
+<tr>
+<td><strong>完成 Done</strong></td>
+<td>本轮结束</td>
+<td>加载器淡出，原位写一个对勾</td>
+</tr>
+<tr>
+<td><strong>出错 Error</strong></td>
+<td>某一步失败</td>
+<td>同样的叉，只抖一下</td>
+</tr>
+</tbody></table></div>
+<p>注意最后一条：<strong>某一步失败显示 Error，然后回到 Thinking</strong>——那是这一步失败，不是整轮结束。</p>
+<h2 id="2-怎么画：引导线、头部与拖尾"><a href="#2-怎么画：引导线、头部与拖尾" class="headerlink" title="2. 怎么画：引导线、头部与拖尾"></a>2. 怎么画：引导线、头部与拖尾</h2><p>所有尺寸都在一个 <code>64</code> 单位的方形里，中心 <code>(32, 32)</code>，绘制不出半径 <code>26</code> 的圆（线家族含描边约 <code>28</code>），这样每个家族看起来一样大，也不会被裁切。</p>
+<ul>
+<li><strong>引导线</strong>：整条曲线，<code>2.8</code> 单位宽，<code>16%</code> 的墨色；</li>
+<li><strong>头部</strong>：按弧长匀速前进——把曲线按弧长重采样成 <code>240</code> 个等距点；</li>
+<li><strong>拖尾</strong>：从尾（<code>s = 0</code>）到头（<code>s = 1</code>）的一条线，由短线段加圆头拼成，颜色从 <code>16% + 84% × s^1.6</code>，宽度从 <code>2.8 + 2.4 × s^1.1</code> 单位——于是它从引导线里“长”出来，收在一个 <code>5.2</code> 单位的头上；</li>
+<li><strong>颜色用不透明的混合色，不用 alpha</strong>：否则重叠的圆头会叠出一串黑点；每种底色都要单独混一次。</li>
+</ul>
+<p>每种状态一组参数：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>速度（单位/秒）</th>
+<th>自转（rad/s）</th>
+<th>拖尾占曲线</th>
+<th>引导线强度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>思考</td>
+<td><code>60</code></td>
+<td><code>0</code></td>
+<td><code>28%</code></td>
+<td><code>100%</code></td>
+</tr>
+<tr>
+<td>工作</td>
+<td><code>96</code></td>
+<td><code>0.9</code></td>
+<td><code>22%</code></td>
+<td><code>100%</code></td>
+</tr>
+<tr>
+<td>等待</td>
+<td><code>26</code></td>
+<td><code>0</code></td>
+<td><code>42%</code></td>
+<td><code>60%</code></td>
+</tr>
+</tbody></table></div>
+<p>速度、自转和引导线强度切换时按 <code>min(1, dt × 7)</code> 每帧逼近（进入 Error 用 ×16，进入 Done 用 ×4），这样头部永远不会跳。</p>
+<h2 id="3-状态切换：形变要连续"><a href="#3-状态切换：形变要连续" class="headerlink" title="3. 状态切换：形变要连续"></a>3. 状态切换：形变要连续</h2><p>最容易做错的地方，是状态一变就把旧图换成新图。正确做法是<strong>把两条曲线变成同一条</strong>：</p>
+<ul>
+<li>两条曲线都按弧长重采样成相同的 <code>240</code> 个点，在 <code>520ms</code> 内逐点混合，ease-out cubic；</li>
+<li>任意两种形状之间都能这样变过去——玫瑰线能变圆，圆能变环结，环结能变洛伦兹吸引子。</li>
+</ul>
+<h2 id="4-完成与出错：写一个对勾或叉"><a href="#4-完成与出错：写一个对勾或叉" class="headerlink" title="4. 完成与出错：写一个对勾或叉"></a>4. 完成与出错：写一个对勾或叉</h2><ul>
+<li>加载器先停下，<code>240ms</code> 淡出；</li>
+<li>从 <code>140ms</code> 起，标记一笔一笔写出来，耗时 <code>420ms</code>，<code>4.8</code> 单位宽，满墨色；</li>
+<li>对勾：<code>(17, 33) → (27, 43) → (47, 22)</code>；</li>
+<li>叉：<code>(21, 21) → (43, 43)</code>，再 <code>(43, 21) → (21, 43)</code>；</li>
+<li>写完之后，叉按 <code>1.6 × sin(2π × 7t) × e^(-7t)</code> 单位横向抖一下，就一下；</li>
+<li>离开 Done / Error 时，标记 <code>160ms</code> 淡出，加载器 <code>240ms</code> 回来。</li>
+</ul>
+<h2 id="5-十二个曲线家族"><a href="#5-十二个曲线家族" class="headerlink" title="5. 十二个曲线家族"></a>5. 十二个曲线家族</h2><p>不一定都要用，挑一个贯穿全产品就够了。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>家族</th>
+<th>思考 / 工作 / 等待</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>玫瑰线</strong> <code>r = 26 cos kθ</code></td>
+<td><code>k = 3 / 5 / 2</code>（3、5、4 瓣）</td>
+</tr>
+<tr>
+<td><strong>伯努利双纽线</strong></td>
+<td>8 字 / 同一个 8 字旋转 / 半径 <code>23</code> 的圆</td>
+</tr>
+<tr>
+<td><strong>内摆线（Spirograph）</strong></td>
+<td><code>(R, r, d) = (5, 3, 5) / (7, 4, 6) / (3, 1, 1.2)</code>，5、7、3 个瓣</td>
+</tr>
+<tr>
+<td><strong>环结</strong></td>
+<td>三叶结 / 4 瓣 / 圆</td>
+</tr>
+<tr>
+<td><strong>超椭圆</strong></td>
+<td>圆角方 / 星形线 / 圆</td>
+</tr>
+<tr>
+<td><strong>波纹</strong> <code>r = 22 + a sin nθ</code></td>
+<td><code>(n, a) = (6, 4) / (9, 4.5) / (3, 3)</code></td>
+</tr>
+<tr>
+<td><strong>圆</strong></td>
+<td>只改速度</td>
+</tr>
+<tr>
+<td><strong>月亮</strong></td>
+<td>明暗界线切出的亮面，随时间循环相位</td>
+</tr>
+<tr>
+<td><strong>三体</strong></td>
+<td>三个头相隔三分之一圈，在 8 字轨道上跑</td>
+</tr>
+<tr>
+<td><strong>进动</strong></td>
+<td>开普勒轨道 + 焦点上的太阳，近快远慢</td>
+</tr>
+<tr>
+<td><strong>洛伦兹</strong></td>
+<td>蝴蝶吸引子 / 环结 / 单环</td>
+</tr>
+<tr>
+<td><strong>谐振仪</strong></td>
+<td>两个略微失谐的阻尼摆，画完再重来</td>
+</tr>
+</tbody></table></div>
+<p>选型建议：多数产品用<strong>玫瑰线</strong>；想要朴素就<strong>圆</strong>；技术工具用<strong>线家族</strong>；想要一个安静扎实的标记用<strong>月亮</strong>；做科学或数据产品，再考虑<strong>三体、进动、洛伦兹</strong>。</p>
+<h2 id="6-把它放回对话流里"><a href="#6-把它放回对话流里" class="headerlink" title="6. 把它放回对话流里"></a>6. 把它放回对话流里</h2><p>加载器只是最后一步。真正让 Agent 界面清楚的是围绕它的几件事：</p>
+<ul>
+<li><strong>一条实时状态行</strong>：整轮只在底部保留一个加载器——加载器贴在正文左边缘，后面是它此刻在做的事（“正在检索代码……”）和这一步的秒数，数字用等宽字体；思考或工作时，每 <code>2.2s</code> 有一道柔和的亮带扫过文字；</li>
+<li><strong>做过的步骤往上打印</strong>：每步结束后，在状态行上方打印一行纯文本——做了什么、用了多久，不配图标；失败标红，编辑显示 <code>+2 −1</code>；总耗时只在最后说（“共耗时 13s”）；</li>
+<li><strong>高度过渡</strong>：打印行用 <code>300ms</code> 打开自己的高度把状态行推下去，状态行平滑跟随（<code>y += (target - y) × (1 - e^(-18 dt))</code>），不重叠也不跳；</li>
+<li><strong>并行工具共享状态</strong>：“正在运行 2 个工具”，每步的计时从它开始时算；</li>
+<li><strong>等待确认</strong>：状态行写“等待批准”，一张卡片从输入框上方升起（<code>16px</code>、<code>320ms</code>），宽度与输入框一致，用大白话写清楚要做什么——哪里有问题、有哪些步骤，然后是“拒绝”和“批准”；</li>
+<li><strong>发送变停止</strong>：Agent 工作时发送键变成停止，输入框 placeholder 变成“添加到队列”。</li>
+</ul>
+<h2 id="7-颜色、主题与无障碍"><a href="#7-颜色、主题与无障碍" class="headerlink" title="7. 颜色、主题与无障碍"></a>7. 颜色、主题与无障碍</h2><ul>
+<li>只用墨色，不按状态换颜色（错误标签除外）；深色模式下用浅墨色，混合色按深色底重新算；</li>
+<li>尺寸约为标签字号的 <code>1.5</code> 倍（<code>20px</code> 文字旁 <code>30px</code>），方形对齐文字左边缘，再向下微调 <code>1px</code> 对准小写字母的视觉中线；</li>
+<li><code>prefers-reduced-motion</code>：形状静止、头部停住，状态切换不做形变，对勾和叉直接出现、不写不抖；</li>
+<li>状态行用 <code>role="status"</code> + <code>aria-live="polite"</code> 读出状态名称，画布对屏幕阅读器隐藏。</li>
+</ul>
+<h2 id="检查清单"><a href="#检查清单" class="headerlink" title="检查清单"></a>检查清单</h2><ul>
+<li>走一遍每个状态和它们之间的每次切换：都是一次连续的形变，头部不跳，边缘不裁。</li>
+<li>Done 和 Error：加载器先消失，再写标记；叉只抖一次。</li>
+<li>状态行的数字与它打印出的那一行一致；打印行从不压住状态行；审批卡写的是方案，不是代码。</li>
+<li>中端手机上多个加载器同时跑仍有 60fps；深色模式、减少动态效果和屏幕阅读器都检查过。</li>
+</ul>
+<details class="tag-plugin colorful folding" color="blue"><summary><p>Agent 加载动画 Prompt</p>
+</summary><div class="body"><figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br></pre></td><td class="code"><pre><span class="line">Give my product's AI agent one loader that shows what it is doing. Most agent screens use one spinner for everything, or a different icon for each step, so the reader cannot tell thinking from working from waiting for them. The method: a closed curve drawn whole and faint, with a head running along it; each state changes the curve's parameters, its speed and its spin; a change of state morphs one curve into the next, and Done and Error write a tick or a cross. Diagnose first, and change only what I approve.</span><br><span class="line"></span><br><span class="line">Work only on my product, with what it already has. This is a change to my code, not a demo or a redesign:</span><br><span class="line">- Build the loader once, as a shared component, then use it everywhere the agent shows progress.</span><br><span class="line">- Keep how my agent's turn is laid out and how its answer streams. Section 5 is a set of suggestions to report, not to apply.</span><br><span class="line">- Use my components, colours and conventions. Do not add a dependency or an animation library unless I ask. Do not change the copy or the flow of the agent's turn beyond what I approve.</span><br><span class="line">- Every value below comes from a working demo and is a default, not a requirement.</span><br><span class="line"></span><br><span class="line">0. Start from what exists</span><br><span class="line">- Find every place the agent shows progress: spinners, "Thinking…" labels, step and tool-call lists, approval prompts, status bars, queued or rate-limited states, and what shows when it finishes or fails.</span><br><span class="line">- Find which states the agent actually reports (stream events, tool-call start and end, approval requests, errors), the framework, the icon and colour tokens, dark mode and reduced motion.</span><br><span class="line">- Report one row per place: where, what shows now, which of the five states it is (section 1), and what is missing or unclear.</span><br><span class="line">- Suggest one family for the whole product (section 4) and say why: Rose for most products; Circle if it must stay plain; a line family for a technical tool; Moon for a solid, quiet mark; Three bodies, Precession or Lorenz for a product about science or data.</span><br><span class="line">- Compare my agent's turn with the suggestions in section 5 and list where it differs, with what each change would bring.</span><br><span class="line">- Ask me which places to change, which family, which suggestions from section 5 to take, and whether to add the tuning panel (section 7), which is only for tuning the motion; change only those.</span><br><span class="line"></span><br><span class="line">1. The five states</span><br><span class="line">- Thinking: the model is reasoning before it acts. The family's calm shape at a walking pace.</span><br><span class="line">- Working: tools are running, files are read or written, tests run. A busier shape, faster, often turning.</span><br><span class="line">- Waiting: the agent needs me (approval, an answer, a choice) or is queued. The simplest shape, slow, the guide dimmer.</span><br><span class="line">- Done: the loader fades and a tick is written in its place.</span><br><span class="line">- Error: the same with a cross, which gives one short shake.</span><br><span class="line">- Map my events to these, so the same state always looks the same. A step that fails shows Error, then the agent goes back to Thinking; it is not the end of the turn.</span><br><span class="line"></span><br><span class="line">2. Drawing a loader</span><br><span class="line">- A canvas at 2x or 3x density, in a 64-unit square; the drawing stays within radius 26 of the centre (line families reach about 28 with their stroke), so every family sits the same size and nothing is clipped.</span><br><span class="line">- The whole curve as a guide: 2.8 units wide at 16% ink. The head moves at a steady speed by arc length: resample the curve to 240 points evenly spaced along its length.</span><br><span class="line">- The trail, one line drawn as short segments with round caps, from tail (s = 0) to head (s = 1): tone 16% + 84% x s^1.6, width 2.8 + 2.4 x s^1.1 units, so it grows out of the guide into a 5.2-unit head.</span><br><span class="line">- Tones are opaque mixes of the background and the ink, not alpha, so overlapping round ends never darken into beads. Mix them for each surface the loader sits on.</span><br><span class="line">- Per state, speed in units a second, spin in radians a second, trail as a share of the curve, guide strength:</span><br><span class="line">  Thinking 60, 0, 28%, 100%. Working 96, 0.9, 22%, 100%. Waiting 26, 0, 42%, 60%.</span><br><span class="line">  Speed, spin and guide follow a change at rate min(1, dt x 7) a frame (x 16 into Error, x 4 into Done), so the head never jumps.</span><br><span class="line"></span><br><span class="line">3. Changing state</span><br><span class="line">- Morph: resample both curves to the same 240 points by arc length and blend them point by point over 520ms, ease-out cubic. Any curve turns into any other this way; never swap one picture for another.</span><br><span class="line">- Done and Error: the loader stops and fades out over 240ms; from 140ms the mark is written stroke by stroke over 420ms, 4.8 units wide, in full ink. Tick: (17, 33) to (27, 43) to (47, 22). Cross: (21, 21) to (43, 43), then (43, 21) to (21, 43). Once written, the cross shakes sideways by 1.6 x sin(2π x 7t) x e^(-7t) units.</span><br><span class="line">- Leaving Done or Error, the mark fades over 160ms and the loader returns over 240ms.</span><br><span class="line"></span><br><span class="line">4. The twelve families</span><br><span class="line">In the 64-unit square, centre (32, 32). Shapes are given as Thinking / Working / Waiting.</span><br><span class="line">- Rose, r = 26 cos kθ: k 3 / 5 / 2 (3, 5 and 4 petals).</span><br><span class="line">- Lemniscate of Bernoulli, half-width 25.5: the figure eight / the same, turning / a circle of radius 23.</span><br><span class="line">- Spirograph, a hypotrochoid scaled to radius 26: (R, r, d) = (5, 3, 5) / (7, 4, 6) / (3, 1, 1.2): 5, 7 and 3 lobes.</span><br><span class="line">- Knot, x = s(sin t + 2 sin pt), y = s(cos t - 2 cos pt): p 2, s 8.6 (a trefoil) / p 3, s 8.4 (4 lobes) / a circle.</span><br><span class="line">- Superellipse, |x|^n + |y|^n = 1: n 4 at radius 22 (a rounded square) / n 2/3 at 26 (an astroid) / n 2 at 23 (a circle).</span><br><span class="line">- Ripple, r = 22 + a sin nθ: n 6, a 4 / n 9, a 4.5 / n 3, a 3.</span><br><span class="line">- Circle, radius 23: speed only.</span><br><span class="line">- Moon: only the lit part a terminator cuts from a sphere, over the faint ring of its limb (radius 24); the fill reaches the ring's outer edge. Thinking cycles the phases at 0.5 a second; Working at 0.95 while the light's direction turns at 2.4 rad/s; Waiting breathes between a crescent and a half (phase 0.27 ± 0.1 at 1.7 rad/s). Done and Error hold it; without spin the terminator settles upright.</span><br><span class="line">- Three bodies: three heads a third of a lap apart, trails 8%, on a figure eight 25.5 x 14 (the lemniscate of Gerono) / the eight turning at 1.3 rad/s / the Lagrange ring, a circle of radius 23. Without spin the eight eases back to flat.</span><br><span class="line">- Precession: a Kepler orbit (solve Kepler's equation, so the head is fast near the sun and slow far out), semi-major axis 24.5, centred, with a sun of radius 3 on its focus; trail 12%. Eccentricity 0.45 / 0.58 / 0.25; the orbit turns 0.42 / 1.6 / 0 radians a lap.</span><br><span class="line">- Lorenz: σ 10, β 8/3, ρ 28 (the butterfly) / 99.96 (a looping knot) / 160 (a single loop), easing between them; integrate live, step 0.0045, 230 steps a second at rate 1; start on the attractor at (-6, -8, 25) with 1000 steps run first; draw x against z, fitted to the frame from the last 1000 points; the guide is the last 260, the trail the last 44.</span><br><span class="line">- Harmonograph: two damped pendulums a hair out of tune, x = 14k(sin 2u + 0.8 sin(3u + 1.6)), y = 14k(sin 3.006u + 0.8 sin(2.003u + 3.1)), k = e^(-0.022t), u = t/2; the guide is the last 9 of t, the trail the last 2.6; it winds in, fades and starts again every 110.</span><br><span class="line">- The families on their own clock (Moon, Three bodies, Precession, Lorenz, Harmonograph) run at rate 1 / 1.8 / 0.45, and 0 in Done and Error.</span><br><span class="line"></span><br><span class="line">5. Suggestions for the agent's turn</span><br><span class="line">Apply these only where I agree; otherwise put the loader into the turn as it is.</span><br><span class="line">- One live status at the foot of the turn carries the only loader: the loader on the content's left edge, then what the agent is doing now ("Searching the code for …") and the seconds of this step, in tabular figures. While Thinking or Working, a soft brighter band crosses the label every 2.2s.</span><br><span class="line">- Each step, once over, is printed above the status as a plain line in the text column, with no icon: what it did and how long it took, the same figure the status showed; a failure in red; an edit with its lines added and removed (+2 −1) in muted green and red. Show the total only at the end ("Worked for 13s").</span><br><span class="line">- The printed line opens its own height over 300ms, pushing the status down, and the status follows any change of place smoothly (y += (target - y) x (1 - e^(-18 dt))), so nothing ever overlaps or jumps.</span><br><span class="line">- Tools that run side by side share the status ("Running 2 tools"); each step's time counts from when it began.</span><br><span class="line">- Waiting for approval: the status reads "Waiting for approval", and a card rises above the composer (16px, 320ms), the composer's width, with the plan or decision in plain words, not a code snippet: what is wrong, the steps, then Reject and Approve. It leaves over 220ms once answered.</span><br><span class="line">- While the agent works, Send becomes Stop and the field's placeholder becomes "Add to the queue".</span><br><span class="line"></span><br><span class="line">6. Colour, theme and accessibility</span><br><span class="line">- The ink alone, no colour per state, except the red of an error label. On dark, the light ink on the dark surface, with the tones mixed for that surface.</span><br><span class="line">- Size: the loader's square about 1.5 times the label's size (30px beside 20px text); its marks sit a little inside the square, so align the square to the text edge and nudge it 1px down to the middle of the lowercase letters.</span><br><span class="line">- Reduced motion: hold the shape still with the head at rest; change states without morphing; show the tick and cross without writing or shaking.</span><br><span class="line">- Screen readers: the status is role="status" with aria-live="polite" and reads the state's label; canvases are hidden.</span><br><span class="line"></span><br><span class="line">7. A temporary tuning panel</span><br><span class="line">- Only if I ask for it: a panel in development only, to tune the motion on my own UI. It shows the loader large and at its real size beside a label, a five-way state switch (Thinking, Working, Waiting, Done, Error), the family as a choice, Replay and Reset. One row per value, with a slider, the default marked and the value beside it; a change applies at once.</span><br><span class="line">- Rows and defaults:</span><br><span class="line">  Per state (Thinking / Working / Waiting): Speed 60 / 96 / 26 units a second (10-200), Spin 0 / 0.9 / 0 rad/s (0-3), Trail 28 / 22 / 42% of the curve (5-80), Guide 100 / 100 / 60% (20-100).</span><br><span class="line">  Line: Guide width 2.8 units (1-5), Guide tone 16% (5-40), Head width 5.2 units (2-8), Fade curve 1.6 (0.5-4), Width curve 1.1 (0.5-3).</span><br><span class="line">  Changes: Morph 520ms (100-1500), Fade out 240ms (50-800), Write 420ms (100-1200), Mark width 4.8 units (2-8), Shake 1.6 units (0-4).</span><br><span class="line">  The family's own parameter per state, where it has one: Rose petals k, Ripple waves n, Superellipse n, Lorenz ρ.</span><br><span class="line">- Once I have chosen, write the values into my code as named constants or tokens and remove the panel.</span><br><span class="line"></span><br><span class="line">8. How to build it, by platform</span><br><span class="line">These are suggestions; check them against my stack.</span><br><span class="line">- Web (as in the demo): one canvas per loader, all drawn from one animation-frame loop, at devicePixelRatio times any scale on the view, at least 2x; stop loaders that are off screen or settled.</span><br><span class="line">- iOS: a SwiftUI Canvas in a TimelineView. Android: Compose Canvas driven by withFrameNanos. Flutter: a CustomPainter with a Ticker. React Native: react-native-skia.</span><br><span class="line"></span><br><span class="line">9. Check</span><br><span class="line">- Step through every state and every change between them: each change is one continuous morph, the head never jumps, nothing is clipped at the edge.</span><br><span class="line">- Done and Error: the loader is gone before the mark is written; the cross shakes once.</span><br><span class="line">- If section 5 was taken, in a real turn: the status's figure matches the line printed after it, printed lines never overlap the status, the approval card names a plan, not code.</span><br><span class="line">- 60 fps with several loaders on a mid-range phone; dark mode, reduced motion and a screen reader checked.</span><br></pre></td></tr></tbody></table></figure> </div></details>
+
+<h2 id="质感来自可解释的细节"><a href="#质感来自可解释的细节" class="headerlink" title="质感来自可解释的细节"></a>质感来自可解释的细节</h2><p>加载动画是最容易被忽略、却每分钟都在被看到的东西。一个转圈图标省事，但它把“思考、工作、等待”三种完全不同的处境说成了同一句话。</p>
+<p>而当你用一条曲线去表达它们，用户不需要读文字也能感觉到：它在想、它在做、它在等我。这种“不用解释就懂”的秩序感，正是数学和物理曲线能给产品带来的东西。</p>
+<p>原推文：<a target="_blank" rel="noopener" href="https://x.com/Kubai087/status/2132639274600222850" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>正文</a> · <a target="_blank" rel="noopener" href="https://x.com/Kubai087/status/2132646228353851419" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Prompt</a></p>
+</article>
+<div class="article-tags slide-up"><a class="tag" href="/tags/%E4%BA%A4%E4%BA%92%E8%AE%BE%E8%AE%A1/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>交互设计</a><a class="tag" href="/tags/Canvas/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>Canvas</a><a class="tag" href="/tags/%E5%8A%A8%E6%95%88/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>动效</a><a class="tag" href="/tags/AI-Agent/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>AI Agent</a><a class="tag" href="/tags/%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>加载动画</a></div>
+
+
+  <div class="article-share slide-up" id="share">
+    <div class="body">
+      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"/><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"/><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"/><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"/><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"/><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"/><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"/></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https:&#x2F;&#x2F;service.weibo.com&#x2F;share&#x2F;share.php?url&#x3D;https%3A%2F%2Fblog.syouiti.com%2F999%2520%25E4%25B8%25AA%25E5%25B0%258F%25E6%258A%2580%25E5%25B7%25A7%25EF%25BC%258C%25E8%25AE%25A9%25E4%25BD%25A0%2520Vibe%2520%25E7%259A%2584%25E4%25BA%25A7%25E5%2593%2581%25E6%259B%25B4%25E6%259C%2589%25E8%25B4%25A8%25E6%2584%259F%25EF%25BD%259C031%2520Agent%2520%25E5%258A%25A0%25E8%25BD%25BD%25E5%258A%25A8%25E7%2594%25BB%25EF%25BC%259A%25E7%2594%25A8%25E4%25B8%2580%25E6%259D%25A1%25E6%259B%25B2%25E7%25BA%25BF%25E8%25A1%25A8%25E8%25BE%25BE%25E4%25BA%2594%25E7%25A7%258D%25E7%258A%25B6%25E6%2580%2581%2F&amp;title&#x3D;031%20Agent%20%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81%20-%20%E7%99%BD%E4%B8%8A%E8%B3%9E%E4%B8%80&amp;summary&#x3D;%E8%AE%A9%20AI%20Agent%20%E7%9A%84%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%E4%BB%8E%E6%95%B0%E5%AD%A6%E6%9B%B2%E7%BA%BF%E9%87%8C%E6%89%BE%E7%81%B5%E6%84%9F%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E5%B8%A6%E5%BC%95%E5%AF%BC%E7%BA%BF%E5%92%8C%E6%8B%96%E5%B0%BE%E7%9A%84%E9%97%AD%E5%90%88%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E6%80%9D%E8%80%83%E3%80%81%E5%B7%A5%E4%BD%9C%E3%80%81%E7%AD%89%E5%BE%85%E3%80%81%E5%AE%8C%E6%88%90%E4%B8%8E%E5%87%BA%E9%94%99%EF%BC%8C%E7%8A%B6%E6%80%81%E4%B9%8B%E9%97%B4%E6%8C%89%E5%BC%A7%E9%95%BF%E9%80%90%E7%82%B9%E5%BD%A2%E5%8F%98%EF%BC%8C%E5%B9%B6%E9%99%84%E4%B8%80%E4%BB%BD%E6%94%B9%E9%80%A0%20Prompt%E3%80%82" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/80c07e4dbb303.svg" onerror="this.onerror&#x3D;null;this.src&#x3D;&quot;&#x2F;images&#x2F;stellar-error.491ee870f4940739.svg&quot;" /></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject&#x3D;031%20Agent%20%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81%20-%20%E7%99%BD%E4%B8%8A%E8%B3%9E%E4%B8%80&amp;body&#x3D;https%3A%2F%2Fblog.syouiti.com%2F999%2520%25E4%25B8%25AA%25E5%25B0%258F%25E6%258A%2580%25E5%25B7%25A7%25EF%25BC%258C%25E8%25AE%25A9%25E4%25BD%25A0%2520Vibe%2520%25E7%259A%2584%25E4%25BA%25A7%25E5%2593%2581%25E6%259B%25B4%25E6%259C%2589%25E8%25B4%25A8%25E6%2584%259F%25EF%25BD%259C031%2520Agent%2520%25E5%258A%25A0%25E8%25BD%25BD%25E5%258A%25A8%25E7%2594%25BB%25EF%25BC%259A%25E7%2594%25A8%25E4%25B8%2580%25E6%259D%25A1%25E6%259B%25B2%25E7%25BA%25BF%25E8%25A1%25A8%25E8%25BE%25BE%25E4%25BA%2594%25E7%25A7%258D%25E7%258A%25B6%25E6%2580%2581%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/a1b00e20f425d.svg" onerror="this.onerror&#x3D;null;this.src&#x3D;&quot;&#x2F;images&#x2F;stellar-error.491ee870f4940739.svg&quot;" /></span></a></div>
+      <div class="share-qrcode" id="share-qrcode" style="opacity:0;height:0"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fblog.syouiti.com%2F999%2520%25E4%25B8%25AA%25E5%25B0%258F%25E6%258A%2580%25E5%25B7%25A7%25EF%25BC%258C%25E8%25AE%25A9%25E4%25BD%25A0%2520Vibe%2520%25E7%259A%2584%25E4%25BA%25A7%25E5%2593%2581%25E6%259B%25B4%25E6%259C%2589%25E8%25B4%25A8%25E6%2584%259F%25EF%25BD%259C031%2520Agent%2520%25E5%258A%25A0%25E8%25BD%25BD%25E5%258A%25A8%25E7%2594%25BB%25EF%25BC%259A%25E7%2594%25A8%25E4%25B8%2580%25E6%259D%25A1%25E6%259B%25B2%25E7%25BA%25BF%25E8%25A1%25A8%25E8%25BE%25BE%25E4%25BA%2594%25E7%25A7%258D%25E7%258A%25B6%25E6%2580%2581%2F" onerror="this.onerror&#x3D;null;this.src&#x3D;&quot;&#x2F;images&#x2F;stellar-error.491ee870f4940739.svg&quot;"/></div>
+    </div>
+  </div>
+
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section></div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"><div class="note"><svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-left" aria-hidden="true"></svg> 较新文章</div><a href="/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C032%20%E6%BB%9A%E5%8A%A8%E6%9D%A1%EF%BC%9A%E7%BB%86%E3%80%81%E9%9D%99%E3%80%81%E6%9C%89%E7%94%A8%E7%9A%84%206%20%E4%B8%AA%E8%AE%BE%E8%AE%A1%E7%BB%86%E8%8A%82/">032 滚动条：细、静、有用的 6 个设计细节</a></div><div class="item" id="next"><div class="note">较早文章 <svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-right" aria-hidden="true"></svg></div><a href="/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C030%20%E6%B5%81%E5%BC%8F%E6%96%87%E5%AD%97%EF%BC%9A%E8%AE%A9%20AI%20%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%80%E6%AE%B5%E6%AE%B5%E9%95%BF%E5%87%BA%E6%9D%A5/">030 流式文字：让 AI 的回答一段段长出来</a></div></section></div>
+
+
+
+
+  <div class="related-wrap md-text slide-up" id="comments">
+    
+    
+    <section class="header cmt-title cap theme">
+      <p>快来参与讨论吧~</p>
+
+    </section>
+    
+    <section class="body cmt-body giscus">
+      
+
+<div class="lazy-icon"></div>
+
+<div id="giscus" data-repo="sy0u1ti/sy0u1ti.github.io" data-repo-id="R_kgDOKbZc8Q" data-category="General" data-category-id="DIC_kwDOKbZc8c4CZ0-1" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="noborder_dark" data-lang="zh-CN" data-loading="lazy" crossorigin="anonymous"></div>
+
+    </section>
+  </div>
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="sitemap" style="column-count:2;"><div class="sitemap-group"><span class="fs15">站内</span><a href="&#x2F;">首页</a><a href="&#x2F;archives&#x2F;">归档</a><a href="&#x2F;tags&#x2F;">标签</a><a href="&#x2F;bangumis&#x2F;">番剧</a></div><div class="sitemap-group"><span class="fs15">站外</span><a target="_blank" rel="noopener" href="https:&#x2F;&#x2F;home.syouiti.com">Home</a><a target="_blank" rel="noopener" href="https:&#x2F;&#x2F;github.com&#x2F;sy0u1ti">GitHub</a></div></div><div class="text"><p>记录 AI、效率工具、网络技术与各种折腾。<br>本站由 <a href="/">白上賞一「しらかみしょういち」</a> 创建 · <a target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20244469">萌ICP备20244469号</a></p>
+</div></footer>
+</main>
+<aside data-stellar-runtime-region id="rightbar-region" class="site-region site-region--rightbar" data-region="rightbar" aria-label="Rightbar"><div class="site-region__surface ui-drawer-surface"><div class="site-region__viewport"><div class="widgets widget-stack widget-stack--rightbar widget-stack--rightbar"><div class="widget-instance widget-instance--toc" data-widget-id="rightbar:1:toc" data-presentation="rightbar">
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false">
+  
+    <div class="widget-header dis-select">
+      <span class="name">本文目录</span>
+      <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></span></button>
+    </div>
+  
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#1-%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81%EF%BC%8C%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF"><span class="toc-text">1. 五种状态，一条曲线</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#2-%E6%80%8E%E4%B9%88%E7%94%BB%EF%BC%9A%E5%BC%95%E5%AF%BC%E7%BA%BF%E3%80%81%E5%A4%B4%E9%83%A8%E4%B8%8E%E6%8B%96%E5%B0%BE"><span class="toc-text">2. 怎么画：引导线、头部与拖尾</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#3-%E7%8A%B6%E6%80%81%E5%88%87%E6%8D%A2%EF%BC%9A%E5%BD%A2%E5%8F%98%E8%A6%81%E8%BF%9E%E7%BB%AD"><span class="toc-text">3. 状态切换：形变要连续</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#4-%E5%AE%8C%E6%88%90%E4%B8%8E%E5%87%BA%E9%94%99%EF%BC%9A%E5%86%99%E4%B8%80%E4%B8%AA%E5%AF%B9%E5%8B%BE%E6%88%96%E5%8F%89"><span class="toc-text">4. 完成与出错：写一个对勾或叉</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#5-%E5%8D%81%E4%BA%8C%E4%B8%AA%E6%9B%B2%E7%BA%BF%E5%AE%B6%E6%97%8F"><span class="toc-text">5. 十二个曲线家族</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#6-%E6%8A%8A%E5%AE%83%E6%94%BE%E5%9B%9E%E5%AF%B9%E8%AF%9D%E6%B5%81%E9%87%8C"><span class="toc-text">6. 把它放回对话流里</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#7-%E9%A2%9C%E8%89%B2%E3%80%81%E4%B8%BB%E9%A2%98%E4%B8%8E%E6%97%A0%E9%9A%9C%E7%A2%8D"><span class="toc-text">7. 颜色、主题与无障碍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E6%A3%80%E6%9F%A5%E6%B8%85%E5%8D%95"><span class="toc-text">检查清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E8%B4%A8%E6%84%9F%E6%9D%A5%E8%87%AA%E5%8F%AF%E8%A7%A3%E9%87%8A%E7%9A%84%E7%BB%86%E8%8A%82"><span class="toc-text">质感来自可解释的细节</span></a></li></ol></div>
+  <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"/><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"/><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"/></svg></span><span>回到顶部</span></a><a class="buttom ui-interactive" onclick="util.scrollComment()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="m13.629 20.472l-.542.916c-.483.816-1.69.816-2.174 0l-.542-.916c-.42-.71-.63-1.066-.968-1.262c-.338-.197-.763-.204-1.613-.219c-1.256-.021-2.043-.098-2.703-.372a5 5 0 0 1-2.706-2.706C2 14.995 2 13.83 2 11.5v-1c0-3.273 0-4.91.737-6.112a5 5 0 0 1 1.65-1.651C5.59 2 7.228 2 10.5 2h3c3.273 0 4.91 0 6.113.737a5 5 0 0 1 1.65 1.65C22 5.59 22 7.228 22 10.5v1c0 2.33 0 3.495-.38 4.413a5 5 0 0 1-2.707 2.706c-.66.274-1.447.35-2.703.372c-.85.015-1.275.022-1.613.219c-.338.196-.548.551-.968 1.262" opacity=".5"/><path fill="currentColor" d="M7.25 9A.75.75 0 0 1 8 8.25h8a.75.75 0 0 1 0 1.5H8A.75.75 0 0 1 7.25 9m0 3.5a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75"/></svg></span><span>参与讨论</span></a></div>
+</widget>
+
+
+</div></div></div></div></aside>
+</div><button type="button" class="site-scrim" data-shell-action="dismiss-drawer" aria-label="Close navigation" tabindex="-1"></button><div data-stellar-runtime-region class="site-dock" role="group" aria-label="Layout panels">
+  <button type="button" class="site-dock__button site-dock__button--rightbar ui-interactive" aria-label="Open rightbar" aria-controls="rightbar-region" aria-expanded="false" data-shell-action="toggle-rightbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+  </button>
+  <button type="button" class="site-dock__button site-dock__button--leftbar ui-interactive" aria-label="Open leftbar" aria-controls="leftbar-region" aria-expanded="false" data-shell-action="toggle-leftbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"/><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"/></g></svg>
+  </button>
+</div>
+
+<dialog data-stellar-runtime-region class="search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="search-dialog__panel search-wrapper" id="site-search-wrapper" searching="false">
+    <div class="search-dialog__header">
+      <div class="search-form" role="search">
+        <span class="search-button" aria-hidden="true"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></span>
+        <input type="search" class="search-input" id="site-search-input" aria-labelledby="site-search-title" placeholder="搜索">
+      </div>
+      <button type="button" class="search-dialog__close" data-shell-action="close-search" aria-label="关闭搜索">×</button>
+    </div>
+    
+      <div class="search-dialog__scope" role="radiogroup" aria-labelledby="site-search-title" hidden>
+        <label class="search-dialog__scope-option" data-search-scope-option="all">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="all">
+          <span>全站</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="blog" hidden>
+          <input class="ui-radio" type="radio" name="site-search-scope" value="blog">
+          <span>博客</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="current" hidden>
+          <input class="ui-radio" type="radio" name="site-search-scope" value="current">
+          <span data-search-scope-current-label></span>
+        </label>
+      </div>
+    
+    <h2 class="search-dialog__title" id="site-search-title">站内搜索</h2>
+    <div class="search-result" id="site-search-result"></div>
+    <div class="search-no-result">没有找到内容！</div>
+  </div>
+</dialog>
+</div><div class="site-scripts">
+<script data-stellar-script="core" src="/js/stellar-icons.js?v=2a11bebd1b4bc4d3"></script>
+
+<script data-stellar-script="defines">
+  window.canonical = window.stellarClientData.canonical;
+  const ctx = window.stellarClientData.ctx;
+  window.canonical.param = {permalink: "https://blog.syouiti.com/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C031%20Agent%20%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81/", checklink: ctx.services.video.js};
+  ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
+  if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
+  const def = window.stellarClientData.def;
+  window.ctx = ctx;
+  window.def = def;
+</script>
+
+
+<!-- core: 迁移期 DOM/资源兼容工具；Extension 注册与生命周期由 ESM runtime 所有 -->
+<script data-stellar-script="core" src="/js/utils.js?v=2.0.0"></script>
+<script data-stellar-script="core" src="/js/main.js?v=2.0.0" defer></script>
+<script data-stellar-script="core" defer src="/js/profile.js?v=2.0.0"></script>
+
+
+
+
+
+<script data-stellar-script="core" type="application/json" id="stellar-runtime-config">{"version":1,"root":"/","policy":{"cache":{"enabled":true,"defaultTtl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"maxEntries":200},"request":{"retries":2,"timeoutMs":5000,"idleTimeoutMs":3000,"maxCacheEntryBytes":204800},"features":{"codeCopyToastMs":2500},"providers":{"linkPrefetch":"flying_pages","lightbox":"fancybox","diagrams":"mermaid"}},"extensions":[{"id":"pin-slider","module":"/js/runtime/extensions/pin-slider.js","scope":"region","when":{"selector":".pin-slider"},"config":{}},{"id":"page-controls","module":"/js/runtime/extensions/page-controls.js","scope":"region","when":{"always":true},"config":{"highlight":"/js/search/highlight.js","tagtree":"/js/tagtree.js"}},{"id":"partial-navigation","module":"/js/runtime/extensions/partial-navigation.js","scope":"document","when":{"always":true},"config":{}},{"id":"color-scheme-switch","module":"/js/runtime/extensions/color-scheme-switch.js","scope":"document","when":{"always":true},"config":{"messages":{"light":"切换到浅色模式","dark":"切换到深色模式","auto":"切换到跟随系统配色"}}},{"id":"search","module":"/js/runtime/extensions/search.js","scope":"document","when":{"selector":".search-input"},"config":{"provider":"local","options":{"scope":"post","includeContent":true,"cacheTtlSeconds":86400},"assets":{"client":null,"provider":"/js/search/local-search.js","shortcut":"/js/search/shortcut.js"}}},{"id":"hero-parallax","module":"/js/runtime/extensions/hero-parallax.js","scope":"region","when":{"selector":".wiki-hero"},"config":{}},{"id":"hero-effect","module":"/js/runtime/extensions/hero-effect.js","scope":"region","when":{"selector":"canvas[data-hero-effect]"},"config":{}},{"id":"lazy-loading","module":"/js/runtime/extensions/lazy-loading.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"}},{"id":"deferred-icons","module":"/js/runtime/extensions/deferred-icons.js","scope":"region","when":{"selector":"svg.icon[data-icon]"},"config":{}},{"id":"dropdown","module":"/js/runtime/extensions/dropdown.js","scope":"region","when":{"selector":"details.dropdown"},"config":{}},{"id":"services","module":"/js/runtime/extensions/services.js","scope":"region","when":{"selector":"#artalk_container, #twikoo_container, #waline_container, .data-service, [class*='ds-'], a[cardlink], a[data-md-link][data-siteinfo-api], .site-card [data-siteinfo-api], .voice\u003eaudio, .video\u003evideo, .chat-file"},"config":{"marked":"https://cdn.jsdelivr.net/npm/marked@13.0.1/lib/marked.umd.min.js"}},{"id":"comments","module":"/js/runtime/extensions/comments.js","scope":"region","when":{"selector":"#comments"},"config":{"provider":"giscus","options":{"data-repo":"sy0u1ti/sy0u1ti.github.io","data-repo-id":"R_kgDOKbZc8Q","data-category":"General","data-category-id":"DIC_kwDOKbZc8c4CZ0-1","data-mapping":"pathname","data-strict":0,"data-reactions-enabled":1,"data-emit-metadata":0,"data-input-position":"bottom","data-theme":"noborder_dark","data-lang":"zh-CN","data-loading":"lazy","crossorigin":"anonymous"},"pageTitle":"031 Agent 加载动画：用一条曲线表达五种状态","assets":{"js":"https://giscus.app/client.js"}}},{"id":"settings","module":"/js/runtime/extensions/settings.js","scope":"region","when":{"selector":".settings-page"},"config":{}},{"id":"link-prefetch","module":"/js/runtime/extensions/link-prefetch.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"}},{"id":"lightbox","module":"/js/runtime/extensions/lightbox.js","scope":"region","when":{"selector":"[data-fancybox]:not(.error), .with-fancybox, .ds-memos, .md-text img:not(.inline):not([class*=\"avatar\"]):not(.cover img), .post-cover img"},"config":{"enabled":true,"selector":".md-text img:not(.inline):not([class*=\"avatar\"]):not(.cover img), .post-cover img","assets":{"localCss":"/css/plugins/fancybox.css","js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"}}},{"id":"reveal","module":"/js/runtime/extensions/reveal.js","scope":"region","when":{"selector":".slide-up"},"config":{"enabled":true,"duration":500,"interval":60,"distance":10,"blur":4}},{"id":"code-copy","module":"/js/runtime/extensions/code-copy.js","scope":"region","when":{"selector":".code"},"config":{"assets":{"js":"/js/plugins/copycode.js"},"messages":{"label":"复制","copied":"复制成功","denied":"未获得剪贴板权限","unsupported":"当前浏览器不支持剪贴板或页面不是 HTTPS"}}},{"id":"adaptive-text","module":"/js/runtime/extensions/adaptive-text.js","scope":"region","when":{"selector":"[data-text-adaptive]"},"config":{"assets":{"colorJs":"/js/color.js","js":"/js/plugins/adaptive-text.js"}}},{"id":"card-hover","module":"/js/runtime/extensions/card-hover.js","scope":"region","when":{"selector":".card-hover"},"config":{"spotlight":true,"tilt":true,"assets":{"js":"/js/plugins/card-hover.js"}}},{"id":"swiper","module":"/js/runtime/extensions/swiper.js","scope":"region","when":{"selector":"#swiper-api"},"config":{"assets":{"localCss":"/css/plugins/swiper.css","js":"https://unpkg.com/swiper@10.3/swiper-bundle.min.js","css":"https://unpkg.com/swiper@10.3/swiper-bundle.min.css"}}}]}</script>
+<script data-stellar-script="core" type="module" src="/js/runtime/index.js?v=2.0.0&runtime=1"></script>
+
+
+<!-- inject -->
+<script defer src="/js/plugins/reading-progress.js?v=20260823j"></script>
+
+<script data-stellar-script="core" defer src="/js/navigation-init.js?v=2.0.0"></script>
+</div></body></html>
+
