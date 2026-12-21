@@ -1,0 +1,1445 @@
+
+
+<!DOCTYPE html><html lang="zh-CN">
+
+<head><!-- hexo injector head_begin start -->
+<link rel="stylesheet" href="/css/bilicard.css">
+<!-- hexo injector head_begin end -->
+  
+  <meta charset="utf-8">
+  <meta name="hexo-theme" content="https://github.com/xaoxuu/hexo-theme-stellar/tree/2.0.0" theme-name="Stellar" theme-version="2.0.0">
+  <link rel="canonical" href="https://blog.syouiti.com/999 个小技巧，让你 Vibe 的产品更有质感｜034 分层波形光效果：让卡片从内部亮起来/" data-stellar-page-meta="">
+  
+  <meta name="generator" content="Hexo 8.1.2">
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000">
+  <meta name="theme-color" content="#f9fafb">
+  <title data-stellar-page-meta>034 分层波形光效果：让卡片从内部亮起来 - 白上賞一</title>
+  <script data-stellar-script="core">
+    (function () {
+      var key = 'stellar:v2:leftbar-state';
+      var fallback = "expanded";
+      try {
+        var value = localStorage.getItem(key);
+        document.documentElement.dataset.leftbarState = value === 'collapsed' || value === 'expanded' ? value : fallback;
+      } catch (error) {
+        document.documentElement.dataset.leftbarState = fallback;
+      }
+    })();
+  </script>
+
+  <meta name="description" content="把卡片悬停做成一套分层的光：底色层、色相层、高光层、边缘白光、像素格与外部圆点，各有节奏；从深度算法、六套调色板到性能与降级，并附一份改造 Prompt。" data-stellar-page-meta="">
+<meta property="og:type" content="article" data-stellar-page-meta="">
+<meta property="og:title" content="034 分层波形光效果：让卡片从内部亮起来" data-stellar-page-meta="">
+<meta property="og:url" content="https://blog.syouiti.com/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C034%20%E5%88%86%E5%B1%82%E6%B3%A2%E5%BD%A2%E5%85%89%E6%95%88%E6%9E%9C%EF%BC%9A%E8%AE%A9%E5%8D%A1%E7%89%87%E4%BB%8E%E5%86%85%E9%83%A8%E4%BA%AE%E8%B5%B7%E6%9D%A5/" data-stellar-page-meta="">
+<meta property="og:site_name" content="白上賞一" data-stellar-page-meta="">
+<meta property="og:description" content="把卡片悬停做成一套分层的光：底色层、色相层、高光层、边缘白光、像素格与外部圆点，各有节奏；从深度算法、六套调色板到性能与降级，并附一份改造 Prompt。" data-stellar-page-meta="">
+<meta property="og:locale" content="zh_CN" data-stellar-page-meta="">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png" data-stellar-page-meta="">
+<meta property="article:author" content="白上賞一「しらかみしょういち」" data-stellar-page-meta="">
+<meta property="article:published_time" content="2026-12-21T01:00:00.000Z" data-stellar-page-meta="">
+<meta property="article:modified_time" content="2026-12-21T01:00:00.000Z" data-stellar-page-meta="">
+<meta property="article:tag" content="WebGL" data-stellar-page-meta="">
+<meta property="article:tag" content="交互设计" data-stellar-page-meta="">
+<meta property="article:tag" content="动效" data-stellar-page-meta="">
+<meta property="article:tag" content="着色器" data-stellar-page-meta="">
+<meta property="article:tag" content="视觉效果" data-stellar-page-meta="">
+<meta name="twitter:card" content="summary" data-stellar-page-meta="">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png" data-stellar-page-meta="">
+<meta name="twitter:creator" content="@Syou1Ti" data-stellar-page-meta=""><meta name="twitter:title" content="034 分层波形光效果：让卡片从内部亮起来" data-stellar-page-meta="">
+  
+  
+  <meta name="keywords" content="交互设计,视觉效果,WebGL,着色器,动效" data-stellar-page-meta="">
+
+  <!-- feed -->
+  
+    
+
+    
+      
+        <link rel="alternate" href="/atom.xml" title="白上賞一" type="application/atom+xml">
+      
+    
+  
+
+  <link rel="preload" href="/css/main.css?v=2.0.0" as="style">
+  <link rel="stylesheet" href="/css/main.css?v=2.0.0">
+  <style>:root{--text-loading:"正在加载";--text-loading-error:"加载失败，请稍后重试。"}</style>
+
+
+  
+    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png">
+  
+
+  
+
+  <script type="application/ld+json" data-stellar-page-meta="">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"白上賞一「しらかみしょういち」","sameAs":[],"image":"https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png"},"dateCreated":"2026-12-21T01:00:00+00:00","dateModified":"2026-12-21T01:00:00+00:00","datePublished":"2026-12-21T01:00:00+00:00","description":"常见的悬停效果无非三种：抬起来、加阴影、或者边框上一道模糊渐变。它们有个共同点——整张卡片同一个亮度。\n这一期分享一个新的光效：指针悬停在卡片上时，光从卡片内部亮起来，而且是分层的。底色层、色相层、高光层、边缘白光、像素格，每一层都有自己的职责和节奏，也都拆成了参数，可以在 Playground 里直接调。\n1. 光分成哪几层整个效果是一张卡片内容下方的片元着色器逐像素画出来的。层从边缘向内...","headline":"034 分层波形光效果：让卡片从内部亮起来","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.syouiti.com/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C034%20%E5%88%86%E5%B1%82%E6%B3%A2%E5%BD%A2%E5%85%89%E6%95%88%E6%9E%9C%EF%BC%9A%E8%AE%A9%E5%8D%A1%E7%89%87%E4%BB%8E%E5%86%85%E9%83%A8%E4%BA%AE%E8%B5%B7%E6%9D%A5/"},"publisher":{"@type":"Organization","name":"白上賞一「しらかみしょういち」","sameAs":[],"image":"https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png","logo":{"@type":"ImageObject","url":"https://cdn.jsdelivr.net/gh/sy0u1ti/picx-images-hosting@master/image.6t736trr6e.png"}},"url":"https://blog.syouiti.com/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C034%20%E5%88%86%E5%B1%82%E6%B3%A2%E5%BD%A2%E5%85%89%E6%95%88%E6%9E%9C%EF%BC%9A%E8%AE%A9%E5%8D%A1%E7%89%87%E4%BB%8E%E5%86%85%E9%83%A8%E4%BA%AE%E8%B5%B7%E6%9D%A5/","image":["https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"],"keywords":"交互设计, 视觉效果, WebGL, 着色器, 动效","thumbnailUrl":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/cover/76b86c0226ffd.svg"}</script>
+  <link rel="stylesheet" href="/css/stellar-overrides.css?v=20261102-agent-covers">
+
+  <link rel="stylesheet" href="/css/stellar-icons.css?v=ca746a9b39366bc3">
+  <link rel="preload" as="script" href="/js/stellar-icons.js?v=2a11bebd1b4bc4d3">
+  
+  
+</head>
+<body data-page-type="content" data-page-layout="post" data-article-style="tech"><div data-stellar-runtime-region id="site-cover" class="site-cover"></div><div class="site-shell" id="start" data-regions="leftbar rightbar"><div class="site-workspace">
+<aside data-stellar-runtime-region id="leftbar-region" class="site-region site-region--leftbar" data-region="leftbar" aria-label="Leftbar"><div class="site-region__surface ui-surface"><div class="site-region__decoration" aria-hidden="true"></div><div class="site-region__viewport"><header class="site-region__header site-region__zone site-region__zone--top">
+    <div class="widget-instance widget-instance--brand" data-widget-id="leftbar:fixed:brand" data-presentation="leftbar" data-leftbar-rail>
+<header class="brand-header brand-header--regular brand-header--site"><div class="brand-wrap"><a class="brand-image brand-image--avatar" href="&#x2F;"><img no-lazy src="https:&#x2F;&#x2F;cdn.jsdelivr.net&#x2F;gh&#x2F;sy0u1ti&#x2F;picx-images-hosting@master&#x2F;image.6t736trr6e.png" alt="" onerror="this.onerror&#x3D;null;this.src&#x3D;&quot;&#x2F;images&#x2F;stellar-error.491ee870f4940739.svg&quot;"></a><a class="brand-title" href="&#x2F;"><div class="brand-name">白上賞一</div><div class="brand-tagline cap">运气永在身🎲 | 就爱瞎折腾💯</div></a><div class="brand-stats data-service ds-ghinfo" data-api="https:&#x2F;&#x2F;api.github.com&#x2F;users&#x2F;sy0u1ti"><a class="brand-stat ui-interactive card-hover card-hover--spotlight" target="_blank" rel="noopener" href="https:&#x2F;&#x2F;github.com&#x2F;sy0u1ti?tab&#x3D;followers"><span class="brand-stat__value" type="text" id="followers"></span><span class="brand-stat__label">followers</span></a><a class="brand-stat ui-interactive card-hover card-hover--spotlight" target="_blank" rel="noopener" href="https:&#x2F;&#x2F;github.com&#x2F;sy0u1ti?tab&#x3D;following"><span class="brand-stat__value" type="text" id="following"></span><span class="brand-stat__label">following</span></a><a class="brand-stat ui-interactive card-hover card-hover--spotlight" target="_blank" rel="noopener" href="https:&#x2F;&#x2F;github.com&#x2F;sy0u1ti?tab&#x3D;repositories"><span class="brand-stat__value" type="text" id="public_repos"></span><span class="brand-stat__label">repos</span></a></div></div><div class="brand-search">
+
+<div class="ui-collection" data-layout="list" data-variant="nav" data-density="auto">
+  
+    
+<button class="ui-collection__item ui-interactive card-hover card-hover--spotlight search-trigger has-hover-surface" type="button" title="搜索" aria-label="搜索" data-shell-action="open-search" data-search-instance="leftbar-brand-search" data-search-domain="topic:vibe-product-quality" data-search-domain-label="999 个小技巧，让你 Vibe 的产品更有质感" data-search-domain-blog="true">
+  
+  <span class="ui-icon"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">搜索</span>
+      
+      
+    </span>
+  
+  <kbd class="search-shortcut" aria-hidden="true">⌘K</kbd>
+
+  
+</button>
+
+  
+</div>
+
+
+</div></header>
+</div>
+  </header>
+  <div class="site-region__body site-region__zone site-region__zone--body">
+    <div class="widget-instance widget-instance--menu" data-widget-id="leftbar:fixed:menu" data-presentation="leftbar" data-leftbar-rail>
+
+
+<nav class="menu dis-select">
+<div class="ui-collection" data-layout="grid" data-variant="nav" data-density="auto" style="--ui-columns:2">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active is-themed" href="&#x2F;" title="首页" aria-current="page" style="--item-theme:#3B82F6;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M9.163 2.819c1.671-1.09 3.864-1.09 5.536 0l5.882 3.839A3.25 3.25 0 0 1 22 9.38v8.87A3.75 3.75 0 0 1 18.25 22h-1.5A2.75 2.75 0 0 1 14 19.25v-3.5a1.75 1.75 0 0 0-1.75-1.75h-1.5A1.75 1.75 0 0 0 9 15.75v3.5A2.75 2.75 0 0 1 6.25 22h-1.5A3.75 3.75 0 0 1 1 18.25V9.38a3.25 3.25 0 0 1 1.419-2.722z" opacity=".5"/><path fill="currentColor" d="M10.25 15.75c0-.414.336-.75.75-.75h2c.414 0 .75.336.75.75v3.5c0 .69.56 1.25 1.25 1.25h1.5c1.243 0 2.25-1.007 2.25-2.25V9.38a1.75 1.75 0 0 0-.764-1.466l-5.882-3.838a2.535 2.535 0 0 0-2.784 0L3.438 7.914A1.75 1.75 0 0 0 2.674 9.38v8.87c0 1.243 1.007 2.25 2.25 2.25h1.5c.69 0 1.25-.56 1.25-1.25z"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">首页</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;archives&#x2F;" title="归档" style="--item-theme:#10B981;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h18v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" opacity=".5"/><path fill="currentColor" d="M2 5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm7 8a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2z"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">归档</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;categories&#x2F;" title="分类" style="--item-theme:#F59E0B;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9.5V18a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V9.5z" opacity=".5"/><path fill="currentColor" d="M2 7.5A3.5 3.5 0 0 1 5.5 4h3.086a2 2 0 0 1 1.414.586L11.414 6H18.5A3.5 3.5 0 0 1 22 9.5v.5H2z"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">分类</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;tags&#x2F;" title="标签" style="--item-theme:#EC4899;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="m14.092 10.75l-.75 2.5H9.908l.75-2.5z"/><path fill="currentColor" fill-rule="evenodd" d="M3.464 3.464C2 4.93 2 7.286 2 12s0 7.071 1.464 8.535C4.93 22 7.286 22 12 22s7.071 0 8.535-1.465C22 19.072 22 16.714 22 12s0-7.071-1.465-8.536C19.072 2 16.714 2 12 2S4.929 2 3.464 3.464m7.752 2.818a.75.75 0 0 1 .502.934l-.61 2.034h3.434l.74-2.465a.75.75 0 0 1 1.436.43l-.61 2.035H18a.75.75 0 0 1 0 1.5h-2.342l-.75 2.5H17a.75.75 0 0 1 0 1.5h-2.542l-.74 2.465a.75.75 0 0 1-1.436-.43l.61-2.035H9.458l-.74 2.465a.75.75 0 1 1-1.436-.43l.61-2.035H6a.75.75 0 0 1 0-1.5h2.342l.75-2.5H7a.75.75 0 0 1 0-1.5h2.542l.74-2.465a.75.75 0 0 1 .934-.503" clip-rule="evenodd"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">标签</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;bangumis&#x2F;" title="番剧" style="--item-theme:#8B5CF6;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2 10.5V18a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4v-7.5z" opacity=".5"/><path fill="currentColor" d="M18 2a4 4 0 0 1 4 4v3H2V6a4 4 0 0 1 4-4zm-9.354 2l-2 3h2.384l2-3zm4.5 0l-2 3h2.384l2-3z"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">番剧</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-themed" href="&#x2F;topic&#x2F;" title="专栏" style="--item-theme:#06B6D4;">
+  
+  <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.879 2.879C5 3.757 5 5.172 5 8v8c0 2.828 0 4.243.879 5.121C6.757 22 8.172 22 11 22h2c2.828 0 4.243 0 5.121-.879C19 20.243 19 18.828 19 16V8c0-2.828 0-4.243-.879-5.121C17.243 2 15.828 2 13 2h-2c-2.828 0-4.243 0-5.121.879M8.25 17a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75M9 12.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zM8.25 9A.75.75 0 0 1 9 8.25h6a.75.75 0 0 1 0 1.5H9A.75.75 0 0 1 8.25 9" clip-rule="evenodd"/><path fill="currentColor" d="M5.235 4.058C5 4.941 5 6.177 5 8v8c0 1.823 0 3.058.235 3.942L5 19.924c-.975-.096-1.631-.313-2.121-.803C2 18.243 2 16.828 2 14v-4c0-2.829 0-4.243.879-5.121c.49-.49 1.146-.707 2.121-.803zm13.53 15.884C19 19.058 19 17.822 19 16V8c0-1.823 0-3.059-.235-3.942l.235.018c.975.096 1.631.313 2.121.803C22 5.757 22 7.17 22 9.999v4c0 2.83 0 4.243-.879 5.122c-.49.49-1.146.707-2.121.803z" opacity=".5"/></svg></span>
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">专栏</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div>
+
+</nav>
+
+</div>
+    <div class="widgets widget-stack widget-stack--leftbar widget-stack--body"><div class="widget-instance widget-instance--related" data-widget-id="leftbar:0:related" data-presentation="leftbar" data-leftbar-rail>
+
+<widget class="widget-wrapper related-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">专栏：999 个小技巧，让你 Vibe 的产品更有质感</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight is-active" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C034%20%E5%88%86%E5%B1%82%E6%B3%A2%E5%BD%A2%E5%85%89%E6%95%88%E6%9E%9C%EF%BC%9A%E8%AE%A9%E5%8D%A1%E7%89%87%E4%BB%8E%E5%86%85%E9%83%A8%E4%BA%AE%E8%B5%B7%E6%9D%A5&#x2F;" title="034 分层波形光效果：让卡片从内部亮起来" aria-current="page">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">034 分层波形光效果：让卡片从内部亮起来</span>
+      
+      
+    </span>
+  
+  
+  <span class="ui-collection__indicator"></span>
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C033%20%E5%A4%8D%E6%9D%82%E5%86%85%E5%AE%B9%E7%9A%84%204%20%E4%B8%AA%E5%B8%83%E5%B1%80%E6%8A%80%E5%B7%A7%EF%BC%9A%E8%AE%A9%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%95%8C%E9%9D%A2%E6%98%BE%E5%87%BA%E7%BB%93%E6%9E%84&#x2F;" title="033 复杂内容的 4 个布局技巧：让拥挤的界面显出结构">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">033 复杂内容的 4 个布局技巧：让拥挤的界面显出结构</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C032%20%E6%BB%9A%E5%8A%A8%E6%9D%A1%EF%BC%9A%E7%BB%86%E3%80%81%E9%9D%99%E3%80%81%E6%9C%89%E7%94%A8%E7%9A%84%206%20%E4%B8%AA%E8%AE%BE%E8%AE%A1%E7%BB%86%E8%8A%82&#x2F;" title="032 滚动条：细、静、有用的 6 个设计细节">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">032 滚动条：细、静、有用的 6 个设计细节</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C031%20Agent%20%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81&#x2F;" title="031 Agent 加载动画：用一条曲线表达五种状态">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">031 Agent 加载动画：用一条曲线表达五种状态</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C030%20%E6%B5%81%E5%BC%8F%E6%96%87%E5%AD%97%EF%BC%9A%E8%AE%A9%20AI%20%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%80%E6%AE%B5%E6%AE%B5%E9%95%BF%E5%87%BA%E6%9D%A5&#x2F;" title="030 流式文字：让 AI 的回答一段段长出来">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">030 流式文字：让 AI 的回答一段段长出来</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C029%20%E5%86%85%E5%AE%B9%E6%94%BE%E4%B8%8D%E4%B8%8B%EF%BC%9A%E5%85%88%E8%AE%A9%E5%B8%83%E5%B1%80%E8%AE%A9%E8%B7%AF%EF%BC%8C%E6%9C%80%E5%90%8E%E6%89%8D%E6%88%AA%E6%96%AD&#x2F;" title="029 内容放不下：先让布局让路，最后才截断">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">029 内容放不下：先让布局让路，最后才截断</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C028%20%E6%B6%88%E9%99%A4%E5%B8%83%E5%B1%80%E5%81%8F%E7%A7%BB%EF%BC%9A%E8%AE%A9%E5%85%83%E7%B4%A0%E5%9C%A8%E6%AF%8F%E4%B8%AA%E7%8A%B6%E6%80%81%E4%B8%8B%E5%8D%A0%E5%90%8C%E6%A0%B7%E7%9A%84%E4%BD%8D%E7%BD%AE&#x2F;" title="028 消除布局偏移：让元素在每个状态下占同样的位置">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">028 消除布局偏移：让元素在每个状态下占同样的位置</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C027%20%E5%85%A5%E5%9C%BA%E5%8A%A8%E6%95%88%EF%BC%9A%E8%AE%A9%E5%85%83%E7%B4%A0%E6%9D%A5%E5%BE%97%E6%9B%B4%E7%B2%BE%E8%87%B4&#x2F;" title="027 入场动效：让元素来得更精致">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">027 入场动效：让元素来得更精致</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C026%20%E6%B5%AE%E5%B1%82%E9%81%BF%E8%AE%A9%EF%BC%9A%E8%AE%A9%E8%8F%9C%E5%8D%95%E3%80%81%E5%BC%B9%E7%AA%97%E5%92%8C%E6%8F%90%E7%A4%BA%E9%83%BD%E4%B8%8D%E5%87%BA%E7%95%8C&#x2F;" title="026 浮层避让：让菜单、弹窗和提示都不出界">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">026 浮层避让：让菜单、弹窗和提示都不出界</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C025%20%E6%82%AC%E5%81%9C%E5%BB%B6%E6%97%B6%EF%BC%9A%E8%AE%A9%E6%82%AC%E5%81%9C%E4%B8%8E%E5%88%87%E6%8D%A2%E6%9B%B4%E4%BA%BA%E6%80%A7%E5%8C%96&#x2F;" title="025 悬停延时：让悬停与切换更人性化">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">025 悬停延时：让悬停与切换更人性化</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C024%20%E7%A7%BB%E5%8A%A8%E7%AB%AF%E7%BD%91%E9%A1%B5%E9%80%82%E9%85%8D%E7%9A%84%204%20%E4%B8%AA%E7%BB%86%E8%8A%82&#x2F;" title="024 移动端网页适配的 4 个细节">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">024 移动端网页适配的 4 个细节</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C023%20%E7%A9%BA%E7%8A%B6%E6%80%81%E7%9A%84%E4%B8%89%E7%A7%8D%E7%94%BB%E6%B3%95&#x2F;" title="023 空状态的三种画法">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">023 空状态的三种画法</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C022%20%E6%99%AF%E6%B7%B1%E7%8E%AF%E5%BD%A2%E5%8D%A1%E7%89%87%E4%B8%8E%E6%B5%81%E4%BD%93%E6%B8%90%E5%8F%98&#x2F;" title="022 景深环形卡片与流体渐变">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">022 景深环形卡片与流体渐变</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C021%20%E5%BC%80%E5%85%B3%E3%80%81%E5%A4%8D%E9%80%89%E6%A1%86%E3%80%81%E5%8D%95%E9%80%89%E5%92%8C%E4%B8%8B%E6%8B%89&#x2F;" title="021 开关、复选框、单选和下拉：怎么选？">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">021 开关、复选框、单选和下拉：怎么选？</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C020%20%E5%8D%A1%E7%89%87%E6%BB%9A%E5%8A%A8%EF%BC%9A%E8%AE%A9%E9%A1%B5%E9%9D%A2%E8%BF%90%E5%8A%A8%E8%B7%9F%E7%9D%80%E6%BB%9A%E5%8A%A8%E4%BD%8D%E7%BD%AE%E8%B5%B0&#x2F;" title="020 卡片滚动：让页面运动跟着滚动位置走">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">020 卡片滚动：让页面运动跟着滚动位置走</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C019%20%E9%95%AD%E5%B0%84%E5%8D%A1%E7%89%87%EF%BC%9A%E8%AE%A9%E5%80%BE%E6%96%9C%E3%80%81%E5%85%89%E4%B8%8E%E5%8E%9A%E5%BA%A6%E7%BB%9F%E4%B8%80&#x2F;" title="019 镭射卡片：让倾斜、光与厚度统一">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">019 镭射卡片：让倾斜、光与厚度统一</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C018%20%E7%AD%89%E5%BE%85%E7%8A%B6%E6%80%81%EF%BC%9A%E5%85%88%E5%88%A4%E6%96%AD%E7%94%A8%E6%88%B7%E8%A6%81%E7%AD%89%E5%A4%9A%E4%B9%85&#x2F;" title="018 等待状态：先判断用户要等多久">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">018 等待状态：先判断用户要等多久</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C017%20Toast%20%E4%B8%8E%20Notification%EF%BC%9A%E5%85%88%E5%88%A4%E6%96%AD%E4%BA%8B%E4%BB%B6%E5%BD%92%E8%B0%81&#x2F;" title="017 Toast 与 Notification：先判断事件归谁">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">017 Toast 与 Notification：先判断事件归谁</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C016%20%E8%BF%9E%E7%BB%AD%E6%80%A7%EF%BC%9A%E8%AE%A9%E7%95%8C%E9%9D%A2%E9%A1%BA%E7%9D%80%E7%94%A8%E6%88%B7%E5%8A%A8%E4%BD%9C%E8%BF%87%E6%B8%A1&#x2F;" title="016 连续性：让界面顺着用户动作过渡">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">016 连续性：让界面顺着用户动作过渡</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C015%20%E5%88%A0%E9%99%A4%E5%8A%A8%E6%95%88%EF%BC%9A%E8%AE%A9%E5%85%83%E7%B4%A0%E7%A6%BB%E5%9C%BA%E4%B9%9F%E4%BC%A0%E9%80%92%E5%9B%A0%E6%9E%9C&#x2F;" title="015 删除动效：让元素离场也传递因果">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">015 删除动效：让元素离场也传递因果</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C014%20%E5%86%B2%E5%87%BB%E6%B3%A2%E5%85%89%E7%8E%AF%EF%BC%9A%E8%AE%A9%E5%85%89%E7%9C%9F%E6%AD%A3%E6%89%AD%E6%9B%B2%E9%A1%B5%E9%9D%A2&#x2F;" title="014 冲击波光环：让光真正扭曲页面">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">014 冲击波光环：让光真正扭曲页面</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C013%20%E6%B6%88%E6%81%AF%E6%B0%94%E6%B3%A1%EF%BC%9A%E8%AE%A9%E6%9D%90%E8%B4%A8%E5%86%B3%E5%AE%9A%E5%8A%A8%E6%95%88&#x2F;" title="013 消息气泡：让材质决定动效">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">013 消息气泡：让材质决定动效</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C012%20%E5%8A%A8%E7%94%BB%E8%8A%82%E5%A5%8F%EF%BC%9A%E4%B8%8D%E5%90%8C%E5%8A%A8%E4%BD%9C%EF%BC%8C%E4%B8%8D%E5%90%8C%E6%9B%B2%E7%BA%BF&#x2F;" title="012 动画节奏：不同动作，不同曲线">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">012 动画节奏：不同动作，不同曲线</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C011%20%E6%B6%B2%E6%80%81%E7%8E%BB%E7%92%83%EF%BC%9A%E5%88%AB%E5%8F%AA%E5%81%9A%E4%B8%80%E5%B1%82%E6%A8%A1%E7%B3%8A&#x2F;" title="011 液态玻璃：别只做一层模糊">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">011 液态玻璃：别只做一层模糊</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C010%20%E6%8F%90%E7%A4%BA%E3%80%81%E7%A1%AE%E8%AE%A4%E4%B8%8E%E8%A1%A8%E5%8D%95%EF%BC%9A%E6%B5%AE%E5%B1%82%E6%80%8E%E4%B9%88%E9%80%89&#x2F;" title="010 提示、确认与表单：浮层怎么选">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">010 提示、确认与表单：浮层怎么选</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C009%20Wiki%20%E5%B8%83%E5%B1%80%EF%BC%9A%E6%A1%8C%E9%9D%A2%E4%B8%8E%E7%A7%BB%E5%8A%A8%E7%AB%AF%E5%85%BC%E9%A1%BE&#x2F;" title="009 Wiki 布局：桌面与移动端兼顾">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">009 Wiki 布局：桌面与移动端兼顾</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C008%20%E8%AE%A9%E6%96%87%E5%AD%97%E6%8E%92%E7%89%88%E6%9B%B4%E9%A1%BA%E7%9C%BC&#x2F;" title="008 让文字排版更顺眼">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">008 让文字排版更顺眼</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C007%20%E5%83%8F%E4%B9%A6%E4%B8%80%E6%A0%B7%E7%BF%BB%E5%BC%80%E7%9A%84%E5%8D%A1%E7%89%87&#x2F;" title="007 像书一样翻开的卡片">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">007 像书一样翻开的卡片</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C006%20%E6%9B%B4%E7%81%B5%E5%8A%A8%E7%9A%84%E6%8B%96%E6%8B%BD%E6%8E%92%E5%BA%8F&#x2F;" title="006 更灵动的拖拽排序">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">006 更灵动的拖拽排序</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C005%20%E9%80%92%E8%BF%9B%E5%BC%8F%E5%9C%86%E8%A7%92%E4%B8%8E%E8%BF%9E%E7%BB%AD%E6%9B%B2%E7%8E%87&#x2F;" title="005 递进式圆角与连续曲率圆角">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">005 递进式圆角与连续曲率圆角</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C004%20%E5%89%83%E5%88%80%E6%B3%95%E5%88%99&#x2F;" title="004 剃刀法则：如果不需要，就移除">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">004 剃刀法则：如果不需要，就移除</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C003%20Dither%20%E4%B8%8E%20ASCII%20%E5%8F%82%E6%95%B0%E5%8C%96%E6%95%88%E6%9E%9C&#x2F;" title="003 Dither 与 ASCII 参数化效果">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">003 Dither 与 ASCII 参数化效果</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C002%20%E7%BA%A7%E8%81%94%E8%8F%9C%E5%8D%95%E7%9A%84%E7%A8%B3%E5%AE%9A%E5%8C%BA&#x2F;" title="002 级联菜单：让子菜单不“跑丢”">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">002 级联菜单：让子菜单不“跑丢”</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C001%20%E6%8B%9F%E7%89%A9%E6%8C%89%E9%92%AE%E7%9A%84%E7%82%B9%E5%87%BB%E9%87%8D%E9%87%8F&#x2F;" title="001 拟物按钮：让点击有重量">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">001 拟物按钮：让点击有重量</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div><div class="widget-instance widget-instance--recent" data-widget-id="leftbar:1:recent" data-presentation="leftbar">
+
+<widget class="widget-wrapper slide-up recent-widget">
+  
+    <div class="widget-header dis-select">
+      <span class="name">最近更新</span>
+      
+    </div>
+  
+  <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;202%E4%B8%AD%E5%9B%BD%E5%9B%BD%E5%86%85%E8%87%B3%E5%9B%BD%E9%99%85%E9%AA%A8%E5%B9%B2%E7%BA%BF%E8%B7%AF%E6%95%B4%E7%90%86&#x2F;" title="中国各大运营商国际出海骨干网全解析 (163 &#x2F; CN2 &#x2F; 4837 &#x2F; 9929 &#x2F; CMI)">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">中</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">中国各大运营商国际出海骨干网全解析 (163 / CN2 / 4837 / 9929 / CMI)</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C034%20%E5%88%86%E5%B1%82%E6%B3%A2%E5%BD%A2%E5%85%89%E6%95%88%E6%9E%9C%EF%BC%9A%E8%AE%A9%E5%8D%A1%E7%89%87%E4%BB%8E%E5%86%85%E9%83%A8%E4%BA%AE%E8%B5%B7%E6%9D%A5&#x2F;" title="034 分层波形光效果：让卡片从内部亮起来">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">034 分层波形光效果：让卡片从内部亮起来</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C033%20%E5%A4%8D%E6%9D%82%E5%86%85%E5%AE%B9%E7%9A%84%204%20%E4%B8%AA%E5%B8%83%E5%B1%80%E6%8A%80%E5%B7%A7%EF%BC%9A%E8%AE%A9%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%95%8C%E9%9D%A2%E6%98%BE%E5%87%BA%E7%BB%93%E6%9E%84&#x2F;" title="033 复杂内容的 4 个布局技巧：让拥挤的界面显出结构">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">033 复杂内容的 4 个布局技巧：让拥挤的界面显出结构</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C032%20%E6%BB%9A%E5%8A%A8%E6%9D%A1%EF%BC%9A%E7%BB%86%E3%80%81%E9%9D%99%E3%80%81%E6%9C%89%E7%94%A8%E7%9A%84%206%20%E4%B8%AA%E8%AE%BE%E8%AE%A1%E7%BB%86%E8%8A%82&#x2F;" title="032 滚动条：细、静、有用的 6 个设计细节">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">032 滚动条：细、静、有用的 6 个设计细节</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C031%20Agent%20%E5%8A%A0%E8%BD%BD%E5%8A%A8%E7%94%BB%EF%BC%9A%E7%94%A8%E4%B8%80%E6%9D%A1%E6%9B%B2%E7%BA%BF%E8%A1%A8%E8%BE%BE%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81&#x2F;" title="031 Agent 加载动画：用一条曲线表达五种状态">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">031 Agent 加载动画：用一条曲线表达五种状态</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C030%20%E6%B5%81%E5%BC%8F%E6%96%87%E5%AD%97%EF%BC%9A%E8%AE%A9%20AI%20%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%80%E6%AE%B5%E6%AE%B5%E9%95%BF%E5%87%BA%E6%9D%A5&#x2F;" title="030 流式文字：让 AI 的回答一段段长出来">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">030 流式文字：让 AI 的回答一段段长出来</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C029%20%E5%86%85%E5%AE%B9%E6%94%BE%E4%B8%8D%E4%B8%8B%EF%BC%9A%E5%85%88%E8%AE%A9%E5%B8%83%E5%B1%80%E8%AE%A9%E8%B7%AF%EF%BC%8C%E6%9C%80%E5%90%8E%E6%89%8D%E6%88%AA%E6%96%AD&#x2F;" title="029 内容放不下：先让布局让路，最后才截断">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">029 内容放不下：先让布局让路，最后才截断</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C028%20%E6%B6%88%E9%99%A4%E5%B8%83%E5%B1%80%E5%81%8F%E7%A7%BB%EF%BC%9A%E8%AE%A9%E5%85%83%E7%B4%A0%E5%9C%A8%E6%AF%8F%E4%B8%AA%E7%8A%B6%E6%80%81%E4%B8%8B%E5%8D%A0%E5%90%8C%E6%A0%B7%E7%9A%84%E4%BD%8D%E7%BD%AE&#x2F;" title="028 消除布局偏移：让元素在每个状态下占同样的位置">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">028 消除布局偏移：让元素在每个状态下占同样的位置</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C027%20%E5%85%A5%E5%9C%BA%E5%8A%A8%E6%95%88%EF%BC%9A%E8%AE%A9%E5%85%83%E7%B4%A0%E6%9D%A5%E5%BE%97%E6%9B%B4%E7%B2%BE%E8%87%B4&#x2F;" title="027 入场动效：让元素来得更精致">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">027 入场动效：让元素来得更精致</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+    
+<a class="ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C026%20%E6%B5%AE%E5%B1%82%E9%81%BF%E8%AE%A9%EF%BC%9A%E8%AE%A9%E8%8F%9C%E5%8D%95%E3%80%81%E5%BC%B9%E7%AA%97%E5%92%8C%E6%8F%90%E7%A4%BA%E9%83%BD%E4%B8%8D%E5%87%BA%E7%95%8C&#x2F;" title="026 浮层避让：让菜单、弹窗和提示都不出界">
+  
+  
+  <span class="ui-collection__initial" aria-hidden="true">0</span>
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">026 浮层避让：让菜单、弹窗和提示都不出界</span>
+      
+      
+    </span>
+  
+  
+  
+</a>
+
+  
+</div></div>
+  
+</widget>
+
+
+</div></div>
+  </div>
+  <footer class="site-region__footer">
+    <div class="site-region__footer-actions"><div class="widget-instance widget-instance--actions" data-widget-id="leftbar:fixed:actions" data-presentation="leftbar">
+<div class="region-actions social-wrap ui-collection" data-layout="inline" data-variant="nav" data-density="compact"><button type="button" class="social ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" title="切换明暗主题" aria-label="切换明暗主题" onclick="setColorScheme(document.documentElement.getAttribute(&#39;data-theme&#39;) &#x3D;&#x3D;&#x3D; &#39;dark&#39; ? &#39;light&#39; : &#39;dark&#39;)"><span class="ui-icon"><svg class="icon" viewBox="0 0 1 1" data-icon="default:theme" aria-hidden="true"></svg></span></button></div>
+</div></div>
+    <div class="site-region__system ui-collection" data-layout="inline" data-variant="nav" data-density="compact">
+      <div class="site-region__settings"><div class="widget-instance widget-instance--settings" data-widget-id="leftbar:fixed:settings" data-presentation="leftbar" data-leftbar-rail>
+<a class="settings-widget ui-collection__item ui-interactive card-hover card-hover--spotlight" href="&#x2F;settings&#x2F;" data-profile-provider="giscus" data-profile-identity-enabled="false" data-profile-fallback-avatar="https:&#x2F;&#x2F;gcore.jsdelivr.net&#x2F;gh&#x2F;cdn-x&#x2F;placeholder@1.0.12&#x2F;avatar&#x2F;round&#x2F;3442075.svg" data-settings-placement="leftbar" data-settings-label="设置" aria-label="设置" title="设置">
+  <span class="settings-widget__avatar" aria-hidden="true">
+    <span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M12.4277 2C11.3139 2 10.2995 2.6007 8.27081 3.80211L7.58466 4.20846C5.55594 5.40987 4.54158 6.01057 3.98466 7C3.42773 7.98943 3.42773 9.19084 3.42773 11.5937V12.4063C3.42773 14.8092 3.42773 16.0106 3.98466 17C4.54158 17.9894 5.55594 18.5901 7.58466 19.7915L8.27081 20.1979C10.2995 21.3993 11.3139 22 12.4277 22C13.5416 22 14.5559 21.3993 16.5847 20.1979L17.2708 19.7915C19.2995 18.5901 20.3139 17.9894 20.8708 17C21.4277 16.0106 21.4277 14.8092 21.4277 12.4063V11.5937C21.4277 9.19084 21.4277 7.98943 20.8708 7C20.3139 6.01057 19.2995 5.40987 17.2708 4.20846L16.5847 3.80211C14.5559 2.6007 13.5416 2 12.4277 2Z" clip-rule="evenodd" opacity=".5"/><path d="M12.4277 8.25C10.3567 8.25 8.67773 9.92893 8.67773 12C8.67773 14.0711 10.3567 15.75 12.4277 15.75C14.4988 15.75 16.1777 14.0711 16.1777 12C16.1777 9.92893 14.4988 8.25 12.4277 8.25Z"/></g></svg></span>
+  </span>
+  <span class="settings-widget__name ui-collection__title">设置</span>
+</a>
+</div></div>
+      <button type="button" class="leftbar-state-toggle ui-collection__item ui-interactive card-hover card-hover--spotlight is-icon-only" aria-label="Collapse leftbar" aria-expanded="true" data-shell-action="toggle-leftbar"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.172 4.172C2 5.343 2 7.229 2 11v2c0 3.771 0 5.657 1.172 6.828S6.229 21 10 21h5V3h-5C6.229 3 4.343 3 3.172 4.172" clip-rule="evenodd" opacity=".5"/><path fill="currentColor" d="M5.5 9.25a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5zm1 4a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5zM22 13v-2c0-3.771 0-5.657-1.172-6.828c-.974-.975-3.192-1.139-5.828-1.166v17.988c2.636-.027 4.854-.191 5.828-1.166C22 18.657 22 16.771 22 13"/></svg></span></button>
+    </div>
+  </footer></div></div></aside>
+<main data-stellar-runtime-region class="site-main" id="main">
+
+
+<div class="article-banner-wrap slide-up"><div class="article banner top">
+  <div class="content">
+    
+    <div class="top bread-nav footnote"><div class="top-row"><div class="left" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
+<span class="sep"></span><a class="cap breadcrumb" id="menu" href="/topic/">专栏</a><span class="sep"></span><a class="cap breadcrumb" id="proj" href="/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C034%20%E5%88%86%E5%B1%82%E6%B3%A2%E5%BD%A2%E5%85%89%E6%95%88%E6%9E%9C%EF%BC%9A%E8%AE%A9%E5%8D%A1%E7%89%87%E4%BB%8E%E5%86%85%E9%83%A8%E4%BA%AE%E8%B5%B7%E6%9D%A5/">999 个小技巧，让你 Vibe 的产品更有质感</a>
+</div></div><div class="meta-row">
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-21T01:00:00.000Z">2026-12-21</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-21T01:00:00.000Z">2026-12-21</time></span></div>
+</div></div>
+    
+    <div class="bottom only-title">
+      
+      <div class="text-area">
+        <h1 class="text title"><span>034 分层波形光效果：让卡片从内部亮起来</span></h1>
+        
+      </div>
+    </div>
+    
+  </div>
+  </div></div>
+<article class="md-text content slide-up"><p>常见的悬停效果无非三种：抬起来、加阴影、或者边框上一道模糊渐变。它们有个共同点——<strong>整张卡片同一个亮度</strong>。</p>
+<p>这一期分享一个新的光效：指针悬停在卡片上时，光从<strong>卡片内部</strong>亮起来，而且是分层的。底色层、色相层、高光层、边缘白光、像素格，每一层都有自己的职责和节奏，也都拆成了参数，可以在 Playground 里直接调。</p>
+<h2 id="1-光分成哪几层"><a href="#1-光分成哪几层" class="headerlink" title="1. 光分成哪几层"></a>1. 光分成哪几层</h2><p>整个效果是一张卡片内容下方的片元着色器逐像素画出来的。层从边缘向内渐隐，越靠里的层越宽、越慢：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>做什么</th>
+<th>节奏</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Stain 底色层</strong></td>
+<td>最深的颜色、最宽最慢的一抹光晕；它不照亮卡片，而是把卡片底色朝它混 <code>85%</code></td>
+<td>最慢</td>
+</tr>
+<tr>
+<td><strong>Hue 色相层</strong></td>
+<td>色彩的主体；两个相互冲突的色相各占边缘一段，并缓慢交换位置</td>
+<td>中速</td>
+</tr>
+<tr>
+<td><strong>Bright 高光层</strong></td>
+<td>最亮的窄光斑，沿边缘跑，比色相更快</td>
+<td>快</td>
+</tr>
+<tr>
+<td><strong>Comets 彗星</strong></td>
+<td>两个光点沿边缘跑，相隔半圈，每 <code>1/6</code> 个循环跑完一圈；高斯 <code>120px</code> 宽，向内按 <code>e^(-depth/(0.8·hueW))</code> 渐隐，<code>30%</code> 偏白</td>
+<td>最快</td>
+</tr>
+<tr>
+<td><strong>Edge light 边缘白光</strong></td>
+<td>叠在最上面的一层白光（像 CSS 的 <code>lighter</code> / <code>plus-lighter</code>）：一层 sheen，加一条贴着边缘的 <code>1px</code> 细线；彗星经过处、朝向指针的一侧更亮</td>
+<td>跟随</td>
+</tr>
+<tr>
+<td><strong>Pixels 像素格</strong></td>
+<td><code>5px</code> 网格，每格全亮或全灭，用 <code>8×8</code> 有序（Bayer）抖动决定；亮格画成 <code>70%</code> 大小、色相偏白 <code>45%</code>、<code>22%</code> 强度</td>
+<td>跟随光强</td>
+</tr>
+<tr>
+<td><strong>Dots 外部圆点</strong></td>
+<td>卡片外 <code>12px</code> 间距的细点网格，四种公式随调色板变化；<code>d &lt; 5px</code> 跳过</td>
+<td>跟随</td>
+</tr>
+</tbody></table></div>
+<p>色相层里两个颜色怎么分地盘，有个关键细节：<code>side = smoothstep(-0.22, 0.22, sin(...) + 0.4·sin(...))</code>，过渡带要<strong>窄</strong>，这样两色是“相接”而不是糊成一团脏色。</p>
+<h2 id="2-距边缘的深度：别用圆角矩形的真实距离"><a href="#2-距边缘的深度：别用圆角矩形的真实距离" class="headerlink" title="2. 距边缘的深度：别用圆角矩形的真实距离"></a>2. 距边缘的深度：别用圆角矩形的真实距离</h2><p>每层光都从卡片边缘向内淡出，所以需要一个“深度”。最容易想到的是算到圆角矩形的真实距离——但那样会在<strong>对角线处产生折痕</strong>，画出来的宽光晕会显出一个 X。</p>
+<p>正确做法是把到四条边的距离平滑混合：</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">depth = max(-K * log(Σ e^(-e_i / K)), 0),  K = 18</span><br></pre></td></tr></tbody></table></figure>
+
+<p><code>e_i</code> 是到左、右、上、下四条边的距离（各自至少为 0）。这样两侧的光会在角落自然叠加，没有折痕。每层的前沿再被自己的行波推着前后移动，边缘就永远不会露出暗缝。</p>
+<h2 id="3-运行方式：一个时钟，循环闭合"><a href="#3-运行方式：一个时钟，循环闭合" class="headerlink" title="3. 运行方式：一个时钟，循环闭合"></a>3. 运行方式：一个时钟，循环闭合</h2><ul>
+<li><strong>一个片元着色器</strong>在内容下方，逐像素画卡片的表面和光；</li>
+<li><strong>悬停进入</strong>时间常数 <code>160ms</code>，<strong>退出</strong> <code>320ms</code>：<code>value += (target - value) × (1 - e^(-dt/tau))</code>，不会突兀地亮起或熄灭；</li>
+<li><strong>一个时钟</strong> <code>loop</code> 在固定周期内从 <code>0</code> 走到 <code>1</code>（演示里是 <code>33.6s</code>），由 Flow 滑块缩放；</li>
+<li>所有波都按 <code>turn(n) = 2π · n · loop</code> 移动，<code>n</code> 取整数——各层会逐渐错开又同步，<strong>循环首尾闭合不跳变</strong>；</li>
+<li>波在<strong>页面空间</strong>（<code>sin(p.x)</code>、<code>sin(p.y)</code>）而不是沿轮廓，所以角度回绕处不会有接缝。</li>
+</ul>
+<h2 id="4-六套调色板"><a href="#4-六套调色板" class="headerlink" title="4. 六套调色板"></a>4. 六套调色板</h2><p>每套四个颜色：底色、色相 A、色相 B、高光；A 和 B 就是要冲突。</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>底色</th>
+<th>色相 A</th>
+<th>色相 B</th>
+<th>高光</th>
+<th>圆点公式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Lagoon</strong></td>
+<td><code>#082f55</code></td>
+<td><code>#28c8ff</code></td>
+<td><code>#ff785a</code></td>
+<td><code>#ffdcb4</code></td>
+<td>Lattice</td>
+</tr>
+<tr>
+<td><strong>Aurora</strong></td>
+<td><code>#16236e</code></td>
+<td><code>#508cff</code></td>
+<td><code>#ff6eb4</code></td>
+<td><code>#ffbe8c</code></td>
+<td>Rings</td>
+</tr>
+<tr>
+<td><strong>Halo</strong></td>
+<td><code>#47160a</code></td>
+<td><code>#ff963c</code></td>
+<td><code>#ff4f8f</code></td>
+<td><code>#ffe178</code></td>
+<td>Arms</td>
+</tr>
+<tr>
+<td><strong>Spark</strong></td>
+<td><code>#26106e</code></td>
+<td><code>#8c64ff</code></td>
+<td><code>#ffc86e</code></td>
+<td><code>#ffebaa</code></td>
+<td>Lattice</td>
+</tr>
+<tr>
+<td><strong>Frost</strong></td>
+<td><code>#063c3a</code></td>
+<td><code>#50dcaf</code></td>
+<td><code>#4a8cff</code></td>
+<td><code>#b4f096</code></td>
+<td>Waves</td>
+</tr>
+<tr>
+<td><strong>Citrus</strong></td>
+<td><code>#2b0f5c</code></td>
+<td><code>#aa5aff</code></td>
+<td><code>#beff5a</code></td>
+<td><code>#f0ffbe</code></td>
+<td>Arms</td>
+</tr>
+</tbody></table></div>
+<p>Lagoon、Aurora、Halo 在深色底上最出彩；Spark、Frost、Citrus 在浅色底上更能保住颜色。有品牌色的话，照着同样的结构配一套：一个深色、品牌主色、一个冲突色、一个浅亮色。</p>
+<p>四种圆点公式各有性格：Rings 从卡片向外扩环，Lattice 是环加射线，Waves 是三道波浪扫过页面，Arms 是绕卡片转的旋臂。切换调色板时旧公式平滑过渡到新公式，自动切换 <code>700ms</code> 缓入缓出，手动选择 <code>280ms</code> 缓出——按下立刻有响应。</p>
+<h2 id="5-内容与卡片：光在下面，内容在上面"><a href="#5-内容与卡片：光在下面，内容在上面" class="headerlink" title="5. 内容与卡片：光在下面，内容在上面"></a>5. 内容与卡片：光在下面，内容在上面</h2><p>光在内容下方，所以内容必须是<strong>纯色或亚克力</strong>，绝不能是压在光上的空心轮廓：</p>
+<ul>
+<li>输入框和按钮放在亚克力片上：深色 <code>rgba(34, 33, 47, 0.72)</code>，浅色 <code>rgba(255, 255, 255, 0.7)</code>，<code>backdrop-filter: blur(24px) saturate(1.4)</code>；</li>
+<li>卡片角落的菜单按钮同样用亚克力；</li>
+<li><strong>文字遮光</strong>：给内容盒标记 <code>data-keep</code>，光在这些盒子上衰减到 <code>1 - Text guard</code>，边缘用 <code>smoothstep</code> 从盒内 <code>8px</code> 到盒外 <code>64px</code> 过渡，遮光才不会被看成另一个方框；像素和底色层只吃 <code>60%</code> 与 <code>40%</code> 的遮光；</li>
+<li><strong>圆角曲线要一致</strong>：着色器里画卡片轮廓要用和 UI 同一套圆角曲线。如果页面用了 <code>corner-shape: superellipse(1.25)</code>，圆角就是 <code>|x|^n + |y|^n = r^n</code>、<code>n = 2^1.25 ≈ 2.38</code>；普通 <code>border-radius</code> 则是圆弧。否则卡片和里面的片会明显不是同一个形状；</li>
+<li><strong>均匀内缩</strong>：卡片圆角 <code>32</code>、内边距 <code>8</code>，里面片子的圆角就是 <code>24</code>（外圆角减间距）；卡片角落的圆形按钮距两条边各 <code>8px</code>、圆角 <code>24</code>，与角落同心。</li>
+</ul>
+<h2 id="6-深色与浅色"><a href="#6-深色与浅色" class="headerlink" title="6. 深色与浅色"></a>6. 深色与浅色</h2><p><strong>深色</strong>：页面 <code>#08080d</code>，卡片基底 <code>#191823</code> 向下渐变到 <code>#13121c</code>，光按上面的方式叠加。</p>
+<p><strong>浅色</strong>：往白色上加光什么也看不见，所以浅色下光改成<strong>着色</strong>：</p>
+<ul>
+<li>纸面白色向 <code>#f8f8fb</code> 渐变；底色层是淡淡的晕染（两色中点的 <code>22%</code>）；</li>
+<li>各层把纸面朝自己的颜色混，归一化后按 <code>(1 - e^(-peak × 1.8)) × 0.86</code> 过渡；白色边缘光以 <code>45%</code> 叠在最上层；</li>
+<li>像素格更细（<code>3.5px</code>）、阈值更高：<code>level = 0.35·hue + 1.1·bright + 0.8·comets - 0.34</code>，只留边缘附近最强的光；</li>
+<li>页面 <code>#ececf0</code> 配白色圆点，卡片下方一层很淡的近距灰影（暗 <code>1.8%</code>、下移 <code>3px</code>、<code>10px</code> 内衰减），<strong>不用彩色阴影</strong>；</li>
+<li>浅色下移除卡片内的描边，片、输入框、按钮只靠填充区分（输入框 <code>rgba(20, 20, 40, 0.045)</code>）；深色下保留 <code>8–9%</code> 的白色细线，否则卡片亮起前部件就消失了；</li>
+<li>主题切换在着色器里约 <code>180ms</code>、CSS 里约 <code>450ms</code> 交叉淡化。</li>
+</ul>
+<h2 id="7-设置面板"><a href="#7-设置面板" class="headerlink" title="7. 设置面板"></a>7. 设置面板</h2><p>和之前的技巧一样，把关键数值做成滑块，边调边看：</p>
+<div class="md-table-scroll"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>范围</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Intensity 强度</strong></td>
+<td><code>75%</code></td>
+<td><code>0–100</code></td>
+<td>光与圆点的总强度</td>
+</tr>
+<tr>
+<td><strong>Hue width 色相宽度</strong></td>
+<td><code>60px</code></td>
+<td><code>20–120</code></td>
+<td>色相从前方淡入的距离；底色、彗星、亮斑都按它缩放</td>
+</tr>
+<tr>
+<td><strong>Dot reach 圆点范围</strong></td>
+<td><code>150px</code></td>
+<td><code>40–260</code></td>
+<td>圆点从卡片向外延伸多远</td>
+</tr>
+<tr>
+<td><strong>Flow 流速</strong></td>
+<td><code>100%</code></td>
+<td><code>0–200</code></td>
+<td>光和圆点移动的速度；改它绝不跳变，因为它缩放的是时钟的速率而非数值</td>
+</tr>
+<tr>
+<td><strong>Text guard 文字遮光</strong></td>
+<td><code>55%</code></td>
+<td><code>0–100</code></td>
+<td>光在内容上方衰减多少</td>
+</tr>
+</tbody></table></div>
+<p>拖动滑块或切换调色板时，自动演示停止、卡片保持点亮；定稿后把数值写成具名常量或 token，面板按约定保留或移除。</p>
+<h2 id="8-保持低成本与降级"><a href="#8-保持低成本与降级" class="headerlink" title="8. 保持低成本与降级"></a>8. 保持低成本与降级</h2><ul>
+<li><strong>一个全屏三角形 + 一个片元着色器</strong>；画布只覆盖卡片和圆点所在区域，像素密度不超过 <code>2x</code>；</li>
+<li><strong>只在卡片亮起或淡出时绘制</strong>，光熄灭后画最后一帧就停；</li>
+<li><strong><code>prefers-reduced-motion</code></strong>：把 <code>loop</code> 定格在某一刻，悬停时灯仍会亮，但没有任何漂移和沿边缘跑动；</li>
+<li><strong>无 WebGL 时</strong>：卡片保持纯色表面（深色 <code>#0f0e18</code>、浅色白色）、原有 CSS 圆角和一圈淡边框，不加光效。</li>
+</ul>
+<p>各平台的落地建议：Web 用 WebGL 2 画布垫在内容下方，一个 <code>requestAnimationFrame</code> 循环；iOS 17+ 用 SwiftUI <code>colorEffect</code> + <code>TimelineView</code>（或 Metal）；Android API 33+ 用 AGSL <code>RuntimeShader</code>（否则 OpenGL ES 3）；Flutter 用 <code>FragmentProgram</code>；React Native 用 Skia 的 <code>RuntimeEffect</code>。</p>
+<h2 id="检查清单"><a href="#检查清单" class="headerlink" title="检查清单"></a>检查清单</h2><ul>
+<li>悬停时，光从边缘向内点亮卡片，四角没有 X 形折痕，边缘任何位置都没有接缝。</li>
+<li>两种色相各占边缘一段并干净相接；亮斑和彗星比色相移动得更快；没有闪烁。</li>
+<li>像素以斑块出现、跟随光强，强处实心；圆点在其范围内渐隐。</li>
+<li>文字和控件在光上方保持可读，光上方没有任何空心轮廓。</li>
+<li>卡片与内部片子的圆角曲线一致、四周间隙均匀。</li>
+<li>每个滑块立即生效，Reset 能恢复；循环闭合不跳；深色/浅色、减少动效、无 WebGL 回退都检查过，中端手机 60fps。</li>
+</ul>
+<details class="tag-plugin colorful folding" color="blue"><summary><p>分层波形光效果 Prompt</p>
+</summary><div class="body"><figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br></pre></td><td class="code"><pre><span class="line">Light the cards in my product from the inside when the pointer is over them: bento tiles, feature cards, settings and agent cards, pricing and dashboard cards. The usual hover is a lift, a shadow or one blurred gradient on the border, all at one brightness. Here the light comes in layers, each with its own job and its own beat: a wide stain of the deepest shade, two clashing hues that each hold a stretch of the edge, narrow bright patches, two comets that run round the edge, a white edge light on top, and a grid of small dithered pixels that follows the light's strength. Outside the card a field of fine dots fades in, each dot's size set by a formula. The card's content stays solid or acrylic, so the light sits under it. A settings panel shows the key numbers as sliders, set to the defaults below, so they can be tuned live.</span><br><span class="line">当指针悬停在卡片上时，从内部点亮我的产品中的卡片：便当式磁贴、功能卡片、设置与智能体卡片、定价与仪表盘卡片。通常的悬停效果是上浮、阴影或边框上一道模糊渐变，亮度全都一致。而在这里，光是分层的，每一层都有自己的职责和节奏：最深层的一抹宽阔光晕，两种相互碰撞的色调各自占据一段边缘，狭窄的明亮光斑，两个沿边缘奔跑的彗星，顶部的一道白色边缘光，以及一片跟随光线强度的小抖动像素网格。卡片外部还会淡入一片细密圆点，每个圆点的大小由公式决定。卡片内容保持纯色或亚克力质感，因此光位于其下方。设置面板以滑块形式显示关键数值，默认设置为下方所示，因此可以实时调节。</span><br><span class="line"></span><br><span class="line">Every value here comes from a working demo and is a default, not a requirement. Build it with these values first, then let me tune them with the sliders (section 9).</span><br><span class="line">这里的每个值都来自一个可运行的演示，并且是默认值，而非硬性要求。先按这些值把它做出来，然后让我用滑块来调整（第 9 节）。</span><br><span class="line"></span><br><span class="line">Before building, look at my project (section 0) and ask me these, one at a time, with the recommended answer marked:</span><br><span class="line">1. Where it goes: the one or two hero cards on a page (recommended; list them), every card in a grid, or the ones I name.</span><br><span class="line">2. Which palette: one for the whole product (recommended: the one closest to my brand from section 6), one per card, or my own four colours.</span><br><span class="line">3. The settings panel: only in development (recommended), behind a toggle, or for everyone.</span><br><span class="line">Then sum up my answers, say how you will build it on my platform (section 11), and wait for my go-ahead.</span><br><span class="line">在开始构建之前，先看一下我的项目（第 0 节），然后逐一问我以下问题，并标出推荐答案：</span><br><span class="line">1. 用在哪里：页面上一两张主视觉卡片（推荐；请列出它们）、网格中的每张卡片，还是我指定的那些卡片。</span><br><span class="line">2. 用哪套配色：整个产品用一套（推荐：第 6 节中最接近我品牌的那套）、每张卡片一套，还是我自己的四种颜色。</span><br><span class="line">3. 设置面板：仅在开发环境中显示（推荐）、放在一个开关后面，还是对所有人显示。</span><br><span class="line">然后总结我的回答，说明你将如何在我的平台上构建它（第 11 节），并等待我的许可。</span><br><span class="line"></span><br><span class="line">0. Start from what exists</span><br><span class="line">- Find the cards: their component, size, corner radius, padding, background and border, how hover is handled now, and what sits inside them (text, fields, buttons, images).</span><br><span class="line">- Find how the project draws (DOM, canvas, WebGL, a native view tree), its framework, its slider component, its dark and light themes, its reduced-motion setting and its corner style (CSS corner-shape, a squircle helper, plain border-radius).</span><br><span class="line">- Tell me in a few lines what you found before asking.</span><br><span class="line">0. 从现有内容出发</span><br><span class="line">- 找到这些卡片：它们的组件、尺寸、圆角半径、内边距、背景与边框、目前如何处理悬停，以及卡片内部有什么（文本、字段、按钮、图像）。</span><br><span class="line">- 找到项目如何进行绘制（DOM、canvas、WebGL、原生视图树）、所用框架、滑块组件、深色与浅色主题、减少动态效果设置，以及圆角样式（CSS corner-shape、squircle 辅助工具、普通 border-radius）。</span><br><span class="line">- 在提问之前，用几行话告诉我你发现了什么。</span><br><span class="line"></span><br><span class="line">1. How it runs</span><br><span class="line">- One fragment shader under the card's content draws, per pixel, either the card's surface and its light or the page with its dots. The content is ordinary UI on top.</span><br><span class="line">- Hover: the light comes in with time constant 160ms and goes out with 320ms (value += (target - value) * (1 - e^(-dt / tau))), so it never pops. Once the reader is using the sliders, keep the card lit, from its top right corner, so every change shows at once.</span><br><span class="line">- One clock, the loop, runs from 0 to 1 over a fixed period (33.6s in the demo), scaled by the Flow slider. Every wave below moves by turn(n) = 2π * n * loop with n a whole number, so all the layers drift in and out of step and the loop still closes without a jump.</span><br><span class="line">- The waves are in page space (sin of p.x and p.y), not along the outline, so nothing seams where an angle wraps round.</span><br><span class="line">1. 运行方式</span><br><span class="line">- 卡片内容下方有一个片段着色器，逐像素绘制卡片的表面及其光照，或绘制带圆点的页面。内容是叠加在上面的普通 UI。</span><br><span class="line">- 悬停：光线进入的时间常数为 160ms，退出的时间常数为 320ms（value += (target - value) * (1 - e^(-dt / tau))），因此不会突兀跳变。当读者使用滑块时，保持卡片点亮，从右上角发光，这样每次变化都会立即显现。</span><br><span class="line">- 一个时钟，即循环，在固定周期内从 0 运行到 1（演示中为 33.6s），并由 Flow 滑块缩放。下方的每个波都以 turn(n) = 2π * n * loop 移动，其中 n 为整数，因此所有层会逐渐错开又同步，循环仍能无缝闭合而不会跳变。</span><br><span class="line">- 波位于页面空间（p.x 和 p.y 的正弦），而不是沿轮廓分布，因此角度回绕处不会出现接缝。</span><br><span class="line"></span><br><span class="line">2. Depth from the edge</span><br><span class="line">- Every layer starts at the card's edge and fades inward. Do not use the true distance to a rounded rectangle for this: it creases along the diagonals, and a wide glow drawn from it shows an X.</span><br><span class="line">- Instead blend the distances to the four sides smoothly: e = the four distances in from the left, right, top and bottom (each at least 0); depth = max(-K * log(sum of e^(-e_i / K)), 0), K = 18. The light of two sides adds up in the corners and there is no crease.</span><br><span class="line">- Each layer's front is pushed in and out by its own travelling wave, so it never leaves a dark gap at the edge.</span><br><span class="line">2. 距边缘的深度</span><br><span class="line">- 每一层都从卡片边缘开始向内渐隐。不要为此使用到圆角矩形的真实距离：它会在对角线处产生折痕，而据此绘制的宽光晕会显现出一个 X 形。</span><br><span class="line">- 改为将到四条边的距离平滑混合：e = 从左侧、右侧、顶部和底部向内的四个距离（每个至少为 0）；depth = max(-K * log(sum of e^(-e_i / K)), 0)，K = 18。两侧的光在角落处叠加，且不会产生折痕。</span><br><span class="line">- 每一层的前表面都受其自身行进的波推动而向内外移动，因此边缘处绝不会留下暗缝。</span><br><span class="line"></span><br><span class="line">3. The layers</span><br><span class="line">hueW is the Hue width slider in px. breath(n, phase) = 0.5 + 0.5 * sin(turn(n) + phase).</span><br><span class="line">- Stain: the deepest shade, the widest and slowest. front = 22 * sin(0.009x + turn(3)) * cos(0.007y - turn(2) + 0.6); stain = e^(-max(depth - 10 - front, 0) / (1.6 * hueW)) * (0.8 + 0.2 * breath(4)). It does not brighten the card; it mixes the card's base towards the stain colour (85%).</span><br><span class="line">- Hue: the body of the colour. front = 18 * sin(0.017x - turn(7) + 1.3) + 12 * sin(0.021y + turn(9)); hue = e^(-max(depth - 4 - front, 0) / hueW) * (0.6 + 0.4 * sin(0.008x + 0.005y + turn(5))) * (0.85 + 0.15 * breath(6, 1)).</span><br><span class="line">- Which hue: the two clashing hues hold different stretches of the edge and trade places slowly. side = smoothstep(-0.22, 0.22, sin(0.006x - 0.004y + turn(3)) + 0.4 * sin(0.011y + turn(4))); colour = mix(hue A, hue B, side). Keep the transition this narrow so they meet rather than blur into a muddy middle.</span><br><span class="line">- Bright: narrow patches of the lightest shade that run along the edges, faster than the hue. front = 9 * sin(0.03x + turn(13)) + 7 * sin(0.034y - turn(11)); field = 0.75 * (0.5 + 0.5 * sin(0.012x - 0.006y - turn(8) + 0.7))^2 + 0.5 * (0.5 + 0.5 * sin(0.014y + 0.004x + turn(6) + 2))^2; bright = e^(-max(depth - 2 - front, 0) / (0.4 * hueW)) * field * (0.7 + 0.3 * breath(10, 2)).</span><br><span class="line">- Comets: two spots of light run round the edge, half a lap apart, one lap per 1/6 of the loop. Place each on the perimeter, Gaussian 120px wide (e^(-r^2 / 120^2)), fading inward with e^(-depth / (0.8 * hueW)), tinted 30% towards white.</span><br><span class="line">- Sum, on dark: light = (hue colour * hue * 0.55 + bright colour * bright * 0.55 + comet colour * comets * 0.5) * low * guard * hover, where low = 0.8 + 0.4 * smoothstep(-0.4, 1, y from the centre / half height), a little more light low in the card. Add it to the base as 1 - e^(-light * 1.15), so strong light rolls off instead of clipping.</span><br><span class="line">- Edge light: white light added on top, as CSS's lighter or plus-lighter would. sheen = e^(-depth / 7) * (0.45 + 0.55 * (0.5 + 0.5 * sin(0.02x + 0.013y - turn(12)))^2 + 1.2 * comets) * (0.8 + 0.2 * breath(14, 0.4)); a hairline rim sits on the very edge, e^(-((inward - 0.6) / 0.5)^2). Both grow where a comet passes and on the side facing the pointer (facing = e^(-(distance to the pointer / (0.9 * half the longer side))^2)): white = (sheen * (0.35 + 0.5 facing) + rim * (0.25 + 0.6 facing + 0.5 comets)) * hover * guard.</span><br><span class="line">- The card's own edge is a faint hairline at all times (12% on dark), up to 42% near the pointer (a Gaussian 240px wide), so the card is readable before it lights.</span><br><span class="line"></span><br><span class="line">4. The pixels</span><br><span class="line">- A grid of small squares, 5px, each wholly lit or off. For each cell, read the light at the cell's centre: level = clamp(0.55 * hue + 0.9 * bright + 0.8 * comets - 0.12). Light the cell where level &gt; bayer8(cell) + 0.02, an 8 x 8 ordered (Bayer) dither, so the pixels come in patches that follow the glow: solid where it is strong, thinning out where it fades.</span><br><span class="line">- Draw each lit cell as a square 70% of the cell, antialiased, in the hue colour 45% towards white, at 22% strength, under the guard. Never random noise or particles; they distract from the content.</span><br><span class="line">4. 像素</span><br><span class="line">- 由 5px 的小方格组成的网格，每个方格要么完全点亮，要么完全熄灭。对于每个单元格，读取其中心处的光线：level = clamp(0.55 * hue + 0.9 * bright + 0.8 * comets - 0.12)。在 level &gt; bayer8(cell) + 0.02 的单元格处点亮，其中 bayer8 是 8 x 8 的有序（Bayer）抖动，因此像素会以跟随光晕的斑块形式出现：光晕强的地方密集，消退的地方逐渐稀疏。</span><br><span class="line">- 将每个点亮的单元格绘制为边长为单元格 70% 的正方形，带抗锯齿，颜色为色相颜色向白色偏移 45%，强度 22%，位于 guard 之下。绝不使用随机噪点或粒子；它们会分散对内容的注意力。</span><br><span class="line"></span><br><span class="line">5. The dots outside the card</span><br><span class="line">- A square grid of fine dots, pitch 12px. For the dot at the centre of each cell: d = distance from the card's outline, a = angle round the card's centre, q = its place on the page. Skip dots closer than 5px.</span><br><span class="line">- fade = (1 - d / reach)^1.6 * hover (reach is the Dot reach slider). value = v * fade + 0.05 fade, radius = 0.35 + 1.05 * value px, strength (0.2 + 0.9 value) * Intensity.</span><br><span class="line">- v, the dot's size, from one of four formulas, one per palette:</span><br><span class="line">  Rings: 0.5 + 0.5 * sin(0.16d - turn(16)), rings running out from the card.</span><br><span class="line">  Lattice: 0.5 + 0.5 * sin(0.13d - turn(12)) * cos(8a + turn(4)), rings crossed with rays.</span><br><span class="line">  Waves: clamp(0.5 + (sin(0.035qx + turn(5)) + sin(0.05qy - turn(7)) + sin(0.022(qx + qy) + turn(4))) / 4), three waves drifting across the page.</span><br><span class="line">  Arms: 0.5 + 0.5 * sin(0.1d + 3a - turn(11)), arms turning round the card.</span><br><span class="line">- Switching palettes blends the old formula into the new and the colours with them: 700ms ease in-out when it happens on its own, 280ms ease-out when the reader picks one, so a press answers at once.</span><br><span class="line">- Colour: the midpoint of the two hues, 50% towards white, added as light on dark; plain white on the light page.</span><br><span class="line">5. 卡片外的圆点</span><br><span class="line">- 细密圆点组成的方形网格，间距 12px。对于每个单元格中心的圆点：d = 与卡片轮廓的距离，a = 绕卡片中心的角度，q = 其在页面上的位置。跳过距离小于 5px 的圆点。</span><br><span class="line">- fade = (1 - d / reach)^1.6 * hover（reach 为“圆点延伸范围”滑块）。value = v * fade + 0.05 fade，radius = 0.35 + 1.05 * value px，strength (0.2 + 0.9 value) * Intensity。</span><br><span class="line">- v，即圆点的大小，来自四种公式之一，每种调色板对应一种：</span><br><span class="line">  Rings：0.5 + 0.5 * sin(0.16d - turn(16))，圆环从卡片向外扩散。</span><br><span class="line">  Lattice：0.5 + 0.5 * sin(0.13d - turn(12)) * cos(8a + turn(4))，圆环与射线相交。</span><br><span class="line">  Waves：clamp(0.5 + (sin(0.035qx + turn(5)) + sin(0.05qy - turn(7)) + sin(0.022(qx + qy) + turn(4))) / 4)，三道波浪在页面上漂移。</span><br><span class="line">  Arms：0.5 + 0.5 * sin(0.1d + 3a - turn(11))，旋臂绕卡片旋转。</span><br><span class="line">- 切换调色板时，旧公式会平滑过渡到新公式，颜色也随之过渡：自动切换时为 700ms 缓入缓出，读者主动选择时为 280ms 缓出，因此按下后能立即得到响应。</span><br><span class="line">- 颜色：两种色相的中点，向白色偏移 50%，在深色背景上以加光方式呈现；在浅色页面上则为纯白色。</span><br><span class="line"></span><br><span class="line">6. Palettes</span><br><span class="line">Each is stain, hue A, hue B, bright, then its dots. Hue A and hue B are meant to clash.</span><br><span class="line">- Lagoon: #082f55, #28c8ff, #ff785a, #ffdcb4. Lattice.</span><br><span class="line">- Aurora: #16236e, #508cff, #ff6eb4, #ffbe8c. Rings.</span><br><span class="line">- Halo: #47160a, #ff963c, #ff4f8f, #ffe178. Arms.</span><br><span class="line">- Spark: #26106e, #8c64ff, #ffc86e, #ffebaa. Lattice.</span><br><span class="line">- Frost: #063c3a, #50dcaf, #4a8cff, #b4f096. Waves.</span><br><span class="line">- Citrus: #2b0f5c, #aa5aff, #beff5a, #f0ffbe. Arms.</span><br><span class="line">Lagoon, Aurora and Halo glow best on dark; Spark, Frost and Citrus keep their colour best on light. If my brand has its own colours, build a palette the same way: a deep shade of the brand, the brand hue, a clashing hue and a pale bright.</span><br><span class="line"></span><br><span class="line">7. The content and the card</span><br><span class="line">- The light sits under the content, so the content must be solid or acrylic, never a bare outline over the light: fields and buttons on an acrylic sheet (dark rgba(34, 33, 47, 0.72), light rgba(255, 255, 255, 0.7), backdrop blur 24px and saturate 1.4). Anything that sits on the card itself (a menu button in its corner) is acrylic too.</span><br><span class="line">- Text guard: mark the content's boxes (data-keep or the equivalent); over them the light falls to (1 - Text guard) of its strength, with a soft edge (smoothstep from 8px inside to 64px outside the box) so the guard never reads as a box of its own. The pixels and the stain take only part of the guard (60% and 40%).</span><br><span class="line">- Corners: draw the card's outline in the shader with the same curve as my UI's corners. If the page uses corner-shape: superellipse(1.25), the corner is |x|^n + |y|^n = r^n with n = 2^1.25 ≈ 2.38; with plain border-radius, a circle. Otherwise the card and the sheet inside it are visibly different shapes.</span><br><span class="line">- Inset evenly: card radius 32 with padding 8, so the sheet's radius is 24 (outer minus padding). A round button in the card's corner sits 8px from both edges with radius 24, concentric with the corner. Labels inside line up with the card's title.</span><br><span class="line"></span><br><span class="line">8. Dark and light</span><br><span class="line">- Dark: page #08080d, card base #191823 easing to #13121c at the bottom, the light added as above.</span><br><span class="line">- Light: adding light to white shows nothing, so the light tints instead. Paper is white easing to #f8f8fb; the stain is a faint wash (22% of the hues' midpoint); the layers mix the paper towards their own colour, normalised (tint = light / its brightest channel), by (1 - e^(-peak * 1.8)) * 0.86; the white edge light goes on top at 45%.</span><br><span class="line">- Light pixels: a finer grid (3.5px), a higher cut (level = 0.35 hue + 1.1 bright + 0.8 comets - 0.34, so only the strongest light near the edge), mixing towards the hue colour * 0.85 at 16%.</span><br><span class="line">- Light page #ececf0 with white dots, and a faint, close grey shadow under the card (1.8% darker, 3px down, falling off over 10px). No coloured shadow.</span><br><span class="line">- Remove strokes inside the card on light: the sheet, fields and buttons are told apart by their fills alone (fields rgba(20, 20, 40, 0.045)). On dark, keep hairlines at 8–9% white, or the parts vanish before the card lights.</span><br><span class="line">- The theme crossfades over about 180ms in the shader and 450ms in the CSS.</span><br><span class="line">8. 深色与浅色</span><br><span class="line">- 深色：页面 #08080d，卡片基底 #191823，向底部渐变至 #13121c，按上述方式叠加光。</span><br><span class="line">- 浅色：向白色叠加光不会显现效果，因此改为用光来着色。纸面为白色，向 #f8f8fb 渐变；污渍是一层淡淡的晕染（取各色调中间值的 22%）；各图层将纸面朝其自身颜色混合，经归一化处理（tint = light / 其最亮通道），系数为 (1 - e^(-peak * 1.8)) * 0.86；白色边缘光以 45% 叠加在最上层。</span><br><span class="line">- 浅色像素：更细的网格（3.5px），更高的阈值（level = 0.35 hue + 1.1 bright + 0.8 comets - 0.34，因此只保留边缘附近最强的光），以 16% 的比例向色调颜色 * 0.85 混合。</span><br><span class="line">- 浅色页面为 #ececf0 配白色圆点，卡片下方有一层淡淡的近距灰色阴影（暗 1.8%，下移 3px，在 10px 内衰减）。无彩色阴影。</span><br><span class="line">- 浅色模式下移除卡片内的描边：纸面、输入框和按钮仅靠填充色区分（输入框为 rgba(20, 20, 40, 0.045)）。深色模式下保留 8–9% 白色的细线，否则在卡片亮起之前各部分就会消失。</span><br><span class="line">- 主题交叉淡入淡出在着色器中约 180ms，在 CSS 中约 450ms。</span><br><span class="line"></span><br><span class="line">9. The settings panel</span><br><span class="line">- One row per number: its name, a slider and its value with the unit. A change applies at once. A Reset button beside the title, shown only once a number has changed, puts them all back. While the reader moves a slider or picks a palette, any automatic demo stops and the card stays lit.</span><br><span class="line">- Rows and defaults:</span><br><span class="line">  Intensity 75% (0–100): the light and the dots.</span><br><span class="line">  Hue width 60px (20–120): how far the hue fades in from its front; the stain, comets and bright patches scale with it.</span><br><span class="line">  Dot reach 150px (40–260): how far the dots reach from the card.</span><br><span class="line">  Flow 100% (0–200): how fast the light and the dots move; changing it never jumps, because it scales the clock's rate, not its value.</span><br><span class="line">  Text guard 55% (0–100): how much the light falls over the content.</span><br><span class="line">- Use my slider component if I have one; otherwise a plain range input with a filled track, an upright handle and a number box beside it.</span><br><span class="line">- Once I have chosen, write the values into my code as named constants or tokens, and keep or remove the panel as I said.</span><br><span class="line">9. 设置面板</span><br><span class="line">- 每个数值占一行：其名称、一个滑块，以及带单位的数值。更改会立即生效。标题旁边有一个“重置”按钮，仅在某个数值发生更改后才显示，点击后可将所有数值恢复原状。当读者移动滑块或选择调色板时，任何自动演示都会停止，卡片则保持点亮状态。</span><br><span class="line">- 各行及其默认值：</span><br><span class="line">  强度 75%（0–100）：控制光线和圆点。</span><br><span class="line">  色相宽度 60px（20–120）：色相从前方淡入的距离；晕染、彗尾和亮斑会随之缩放。</span><br><span class="line">  圆点延伸距离 150px（40–260）：圆点从卡片向外延伸的距离。</span><br><span class="line">  流动速度 100%（0–200）：光线和圆点移动的速度；更改它绝不会产生跳变，因为它缩放的是时钟的速率，而不是其数值。</span><br><span class="line">  文字遮光 55%（0–100）：光线在内容上方衰减的程度。</span><br><span class="line">- 如果我有滑块组件，就使用它；否则使用普通的 range 输入框，带填充轨道、直立滑块手柄，并在旁边配一个数字输入框。</span><br><span class="line">- 在我选定之后，将数值作为具名常量或令牌写入我的代码，并按我所说的保留或移除该面板。</span><br><span class="line"></span><br><span class="line">10. Keep it cheap</span><br><span class="line">- One full-screen triangle and one fragment shader; the canvas covers only the area of the cards and their dots, at no more than 2x pixel density.</span><br><span class="line">- Draw only while a card is lit or fading; once the light is out, draw one last frame and stop.</span><br><span class="line">- Reduced motion: hold the loop at one moment; the light still comes in on hover, but nothing drifts or runs round the edge.</span><br><span class="line">- Without WebGL: the card keeps a plain surface (#0f0e18 on dark, white on light) with its CSS radius and a faint border, and no light.</span><br><span class="line">10. 保持低成本</span><br><span class="line">- 一个全屏三角形和一个片元着色器；画布仅覆盖卡片及其圆点的区域，像素密度不超过 2 倍。</span><br><span class="line">- 仅在卡片亮起或淡出时绘制；一旦光熄灭，绘制最后一帧后停止。</span><br><span class="line">- 减少动态效果：将循环定格在某一时刻；悬停时光仍会照入，但不会有任何漂移或沿边缘流动。</span><br><span class="line">- 无 WebGL 时：卡片保持纯色表面（深色模式下为 #0f0e18，浅色模式下为白色），保留其 CSS 圆角和一圈淡边框，且没有光效。</span><br><span class="line"></span><br><span class="line">11. How to build it, by platform</span><br><span class="line">These are suggestions; check them against my stack and versions.</span><br><span class="line">- Web (as in the demo): one WebGL 2 canvas behind the cards' content, one requestAnimationFrame loop. Measure the card and its content boxes in page pixels on resize and pass them as uniforms; keep all the content in the DOM above the canvas.</span><br><span class="line">- iOS: SwiftUI on iOS 17+, a colorEffect shader on the card's background layer in a TimelineView; or Metal (MTKView). Android: on API 33+, AGSL RuntimeShader as the card's background (RenderEffect); otherwise OpenGL ES 3. Flutter: a FragmentProgram shader in a CustomPainter. React Native: react-native-skia RuntimeEffect.</span><br><span class="line">11. 如何按平台构建</span><br><span class="line">这些是建议；请对照我的技术栈和版本进行检查。</span><br><span class="line">- Web（如演示所示）：在卡片内容后面放置一个 WebGL 2 画布，使用一个 requestAnimationFrame 循环。在调整大小时以页面像素为单位测量卡片及其内容框，并将它们作为 uniform 传入；将所有内容保留在画布上方的 DOM 中。</span><br><span class="line">- iOS：iOS 17+ 上使用 SwiftUI，在 TimelineView 中为卡片背景层使用 colorEffect 着色器；或者使用 Metal（MTKView）。Android：在 API 33+ 上使用 AGSL RuntimeShader 作为卡片背景（RenderEffect）；否则使用 OpenGL ES 3。Flutter：在 CustomPainter 中使用 FragmentProgram 着色器。React Native：react-native-skia 的 RuntimeEffect。</span><br><span class="line"></span><br><span class="line">12. Check</span><br><span class="line">- Hovering lights the card from the edges inward with no X in the corners and no seam anywhere along the edge.</span><br><span class="line">- The two hues hold different stretches of the edge and meet cleanly; the bright patches and comets move faster than the hue; nothing flickers.</span><br><span class="line">- The pixels come in patches that follow the light, solid where it is strong; the dots fade out at the reach.</span><br><span class="line">- Text and controls stay readable over the light; nothing over the light is a bare outline.</span><br><span class="line">- The card and the sheet inside it have the same corner curve and an even gap all round.</span><br><span class="line">- Every slider changes the card at once; Reset restores them; the loop closes without a jump; light and dark, reduced motion and the no-WebGL fallback checked, at 60 fps on a mid-range phone.</span><br><span class="line">12. 检查</span><br><span class="line">- 悬停时，光线从边缘向内部照亮卡片，四角没有 X 形缺口，边缘任何位置都没有接缝。</span><br><span class="line">- 两种色调各占边缘的不同区段并干净地相接；亮斑和彗星移动得比色调更快；没有任何闪烁。</span><br><span class="line">- 像素以斑块形式出现，跟随光线分布，在光线强处呈实心；光点在其所及之处渐隐。</span><br><span class="line">- 文字和控件在光线上方保持可读；光线上方的任何内容都不是空心轮廓。</span><br><span class="line">- 卡片及其内部的表单具有相同的圆角曲率，四周间隙均匀。</span><br><span class="line">- 每个滑块都会立即改变卡片；重置可恢复它们；循环闭合时没有跳变；已检查浅色与深色、减少动态效果以及无 WebGL 回退方案，在中端手机上达到 60 fps。</span><br></pre></td></tr></tbody></table></figure> </div></details>
+
+<h2 id="质感来自可解释的细节"><a href="#质感来自可解释的细节" class="headerlink" title="质感来自可解释的细节"></a>质感来自可解释的细节</h2><p>这个效果最值得学的不是某一行着色器，而是它把“光”拆成了有职责的层：底色管氛围、色相管颜色、高光管节奏、彗星管动势、白光管轮廓、像素和圆点把光延伸到卡片之外。</p>
+<p>每一层都有自己的频率，又共用同一个时钟，所以它们既错落又永远能回到起点。这就是“贵”的来源——不是参数多，而是每个参数都有解释。</p>
+<p>原推文：<a target="_blank" rel="noopener" href="https://x.com/Kubai087/status/2134813601856647361" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>正文</a> · <a target="_blank" rel="noopener" href="https://x.com/Kubai087/status/2134818243877781910" data-md-link=""><span class="md-link-icon ui-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="currentColor"><g opacity=".5"><path d="M19.7388 4.26118C17.0572 1.57961 12.7095 1.57961 10.0279 4.26118L9.30707 4.98203C9.01418 5.27492 9.01418 5.7498 9.30707 6.04269C9.59997 6.33558 10.0748 6.33558 10.3677 6.04269L11.0886 5.32184C13.1844 3.22605 16.5823 3.22605 18.6781 5.32184C20.7739 7.41763 20.7739 10.8156 18.6781 12.9114L17.9573 13.6322C17.6644 13.9251 17.6644 14.4 17.9573 14.6929C18.2502 14.9858 18.725 14.9858 19.0179 14.6929L19.7388 13.972C22.4203 11.2905 22.4203 6.94276 19.7388 4.26118Z"></path><path d="M6.04269 9.30707C6.33558 9.59997 6.33558 10.0748 6.04269 10.3677L5.32184 11.0886C3.22605 13.1844 3.22605 16.5823 5.32184 18.6781C7.41763 20.7739 10.8156 20.7739 12.9114 18.6781L13.6322 17.9573C13.9251 17.6644 14.4 17.6644 14.6929 17.9573C14.9858 18.2501 14.9858 18.725 14.6929 19.0179L13.972 19.7388C11.2905 22.4203 6.94276 22.4203 4.26118 19.7388C1.57961 17.0572 1.57961 12.7095 4.26118 10.0279L4.98203 9.30707C5.27492 9.01418 5.7498 9.01418 6.04269 9.30707Z"></path></g><path d="M14.6933 9.30707C14.9862 9.59997 14.9862 10.0748 14.6933 10.3677L10.3682 14.6928C10.0753 14.9857 9.60045 14.9857 9.30756 14.6928C9.01467 14.3999 9.01467 13.9251 9.30756 13.6322L13.6327 9.30707C13.9255 9.01418 14.4004 9.01418 14.6933 9.30707Z"></path></g></svg></span>Prompt</a></p>
+</article>
+<div class="article-tags slide-up"><a class="tag" href="/tags/%E4%BA%A4%E4%BA%92%E8%AE%BE%E8%AE%A1/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>交互设计</a><a class="tag" href="/tags/%E5%8A%A8%E6%95%88/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>动效</a><a class="tag" href="/tags/WebGL/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>WebGL</a><a class="tag" href="/tags/%E7%9D%80%E8%89%B2%E5%99%A8/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>着色器</a><a class="tag" href="/tags/%E8%A7%86%E8%A7%89%E6%95%88%E6%9E%9C/"><svg class="icon" viewBox="0 0 1 1" data-icon="default:hashtag" aria-hidden="true"></svg>视觉效果</a></div>
+
+
+  <div class="article-share slide-up" id="share">
+    <div class="body">
+      <div class="social-wrap dis-select"><a class="social share-item qrcode ui-interactive is-icon-only" onclick="util.toggle(&quot;share-qrcode&quot;)" aria-label="分享文章: QR Code" title="分享文章: QR Code"><span class="share-item__icon ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M10.553 13.447c-.424-.424-.95-.596-1.535-.675c-.553-.074-1.25-.074-2.086-.074H5.827c-.58 0-1.065 0-1.459.037c-.411.04-.795.124-1.146.34c-.345.21-.634.5-.845.844c-.216.352-.3.735-.34 1.147C2 15.459 2 15.944 2 16.525v.068c0 .884 0 1.597.055 2.17c.056.592.175 1.108.459 1.571c.288.47.682.864 1.152 1.152c.463.284.979.403 1.57.46C5.81 22 6.524 22 7.407 22h.07c.58 0 1.064 0 1.458-.037c.412-.04.795-.124 1.147-.34c.344-.21.633-.5.844-.844c.216-.352.3-.736.34-1.147c.037-.394.037-.879.037-1.46v-1.104c0-.836 0-1.533-.074-2.086c-.079-.584-.251-1.111-.675-1.535m-1.62-11.41c.412.04.795.124 1.147.34c.344.21.633.5.844.845c.216.351.3.735.34 1.146c.037.394.037.879.037 1.46v1.104c0 .836 0 1.533-.074 2.086c-.079.584-.251 1.111-.675 1.535s-.95.596-1.535.675c-.553.074-1.25.074-2.086.074H5.827c-.58 0-1.065 0-1.459-.037c-.411-.04-.795-.124-1.146-.34a2.56 2.56 0 0 1-.845-.844c-.216-.352-.3-.735-.34-1.147C2 8.54 2 8.056 2 7.475v-.068c0-.884 0-1.597.055-2.17c.056-.592.175-1.108.459-1.571c.288-.47.682-.864 1.152-1.152c.463-.284.979-.403 1.57-.46C5.81 2 6.524 2 7.407 2h.07c.58 0 1.064 0 1.458.037M16.593 2h-.068c-.58 0-1.065 0-1.46.037c-.41.04-.794.124-1.146.34c-.344.21-.633.5-.844.845c-.216.351-.3.735-.34 1.146c-.037.394-.037.879-.037 1.46v1.104c0 .836 0 1.533.074 2.086c.079.584.251 1.111.675 1.535s.95.596 1.535.675c.553.074 1.25.074 2.086.074h1.105c.58 0 1.065 0 1.459-.037c.411-.04.795-.124 1.146-.34c.345-.21.634-.5.845-.844c.216-.352.3-.735.34-1.147C22 8.54 22 8.056 22 7.475v-.068c0-.884 0-1.597-.055-2.17c-.056-.592-.175-1.108-.459-1.571a3.5 3.5 0 0 0-1.152-1.152c-.463-.284-.979-.403-1.57-.46C18.19 2 17.477 2 16.594 2" opacity=".5"/><path fill="currentColor" d="M14.093 21.302a.698.698 0 1 1-1.396 0v-2.79h1.396z" opacity=".4"/><path fill="currentColor" d="M21.302 12.698a.7.7 0 0 0-.697.697v3.256H22v-3.256a.7.7 0 0 0-.698-.697" opacity=".5"/><path fill="currentColor" d="M16.076 16.617c-.076.184-.076.417-.076.883s0 .699.076.883a1 1 0 0 0 .541.54c.184.077.417.077.883.077s.699 0 .883-.076a1 1 0 0 0 .54-.541c.077-.184.077-.417.077-.883s0-.699-.076-.883a1 1 0 0 0-.541-.54C18.199 16 17.966 16 17.5 16s-.699 0-.883.076a1 1 0 0 0-.54.541"/><path fill="currentColor" d="M22 18.535v-.023h-1.396c0 .443 0 .74-.016.97c-.015.224-.043.333-.073.405a1.16 1.16 0 0 1-.629.63c-.072.029-.18.056-.405.072c-.23.015-.527.016-.97.016h-1.86V22h1.883c.414 0 .759 0 1.042-.02a2.6 2.6 0 0 0 .844-.175a2.56 2.56 0 0 0 1.384-1.384c.112-.27.156-.549.176-.844c.02-.283.02-.628.02-1.042" opacity=".7"/><path fill="currentColor" d="M12.697 16.616v.035h1.396c0-.668 0-1.116.035-1.458c.034-.33.093-.482.16-.583a1.2 1.2 0 0 1 .321-.32c.101-.068.254-.128.584-.161c.342-.035.79-.036 1.458-.036h1.86v-1.395h-1.896c-.623 0-1.142 0-1.563.043c-.44.044-.85.142-1.218.388c-.28.187-.519.426-.706.706c-.246.368-.343.777-.388 1.217c-.043.421-.043.94-.043 1.564" opacity=".6"/><path fill="currentColor" d="M5.508 18.69c.219.155.528.155 1.146.155c.619 0 .928 0 1.146-.155a.8.8 0 0 0 .2-.199c.154-.218.154-.527.154-1.146s0-.927-.155-1.146A.8.8 0 0 0 7.8 16c-.218-.155-.527-.155-1.146-.155s-.927 0-1.146.155a.8.8 0 0 0-.199.2c-.155.218-.155.527-.155 1.145c0 .619 0 .928.155 1.146a.8.8 0 0 0 .2.2M6.654 8.155c-.618 0-.927 0-1.146-.155a.8.8 0 0 1-.199-.2c-.155-.217-.155-.527-.155-1.145c0-.619 0-.928.155-1.146a.8.8 0 0 1 .2-.2c.218-.154.527-.154 1.145-.154c.619 0 .928 0 1.146.155a.8.8 0 0 1 .2.199c.154.218.154.527.154 1.146s0 .928-.155 1.146A.8.8 0 0 1 7.8 8c-.218.155-.527.155-1.146.155M16.2 8c.218.155.527.155 1.146.155s.927 0 1.146-.155a.8.8 0 0 0 .199-.199c.155-.218.155-.528.155-1.146c0-.619 0-.928-.155-1.146a.8.8 0 0 0-.2-.2c-.218-.154-.527-.154-1.145-.154c-.619 0-.928 0-1.146.155a.8.8 0 0 0-.2.199c-.154.218-.154.527-.154 1.146s0 .928.155 1.146A.8.8 0 0 0 16.2 8"/></svg></span></a><a class="social share-item weibo ui-interactive is-icon-only" href="https:&#x2F;&#x2F;service.weibo.com&#x2F;share&#x2F;share.php?url&#x3D;https%3A%2F%2Fblog.syouiti.com%2F999%2520%25E4%25B8%25AA%25E5%25B0%258F%25E6%258A%2580%25E5%25B7%25A7%25EF%25BC%258C%25E8%25AE%25A9%25E4%25BD%25A0%2520Vibe%2520%25E7%259A%2584%25E4%25BA%25A7%25E5%2593%2581%25E6%259B%25B4%25E6%259C%2589%25E8%25B4%25A8%25E6%2584%259F%25EF%25BD%259C034%2520%25E5%2588%2586%25E5%25B1%2582%25E6%25B3%25A2%25E5%25BD%25A2%25E5%2585%2589%25E6%2595%2588%25E6%259E%259C%25EF%25BC%259A%25E8%25AE%25A9%25E5%258D%25A1%25E7%2589%2587%25E4%25BB%258E%25E5%2586%2585%25E9%2583%25A8%25E4%25BA%25AE%25E8%25B5%25B7%25E6%259D%25A5%2F&amp;title&#x3D;034%20%E5%88%86%E5%B1%82%E6%B3%A2%E5%BD%A2%E5%85%89%E6%95%88%E6%9E%9C%EF%BC%9A%E8%AE%A9%E5%8D%A1%E7%89%87%E4%BB%8E%E5%86%85%E9%83%A8%E4%BA%AE%E8%B5%B7%E6%9D%A5%20-%20%E7%99%BD%E4%B8%8A%E8%B3%9E%E4%B8%80&amp;summary&#x3D;%E6%8A%8A%E5%8D%A1%E7%89%87%E6%82%AC%E5%81%9C%E5%81%9A%E6%88%90%E4%B8%80%E5%A5%97%E5%88%86%E5%B1%82%E7%9A%84%E5%85%89%EF%BC%9A%E5%BA%95%E8%89%B2%E5%B1%82%E3%80%81%E8%89%B2%E7%9B%B8%E5%B1%82%E3%80%81%E9%AB%98%E5%85%89%E5%B1%82%E3%80%81%E8%BE%B9%E7%BC%98%E7%99%BD%E5%85%89%E3%80%81%E5%83%8F%E7%B4%A0%E6%A0%BC%E4%B8%8E%E5%A4%96%E9%83%A8%E5%9C%86%E7%82%B9%EF%BC%8C%E5%90%84%E6%9C%89%E8%8A%82%E5%A5%8F%EF%BC%9B%E4%BB%8E%E6%B7%B1%E5%BA%A6%E7%AE%97%E6%B3%95%E3%80%81%E5%85%AD%E5%A5%97%E8%B0%83%E8%89%B2%E6%9D%BF%E5%88%B0%E6%80%A7%E8%83%BD%E4%B8%8E%E9%99%8D%E7%BA%A7%EF%BC%8C%E5%B9%B6%E9%99%84%E4%B8%80%E4%BB%BD%E6%94%B9%E9%80%A0%20Prompt%E3%80%82" target="_blank" rel="external nofollow noopener noreferrer" aria-label="分享文章: Weibo" title="分享文章: Weibo"><span class="share-item__icon ui-icon"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/80c07e4dbb303.svg" onerror="this.onerror&#x3D;null;this.src&#x3D;&quot;&#x2F;images&#x2F;stellar-error.491ee870f4940739.svg&quot;" /></span></a><a class="social share-item email ui-interactive is-icon-only" href="mailto:?subject&#x3D;034%20%E5%88%86%E5%B1%82%E6%B3%A2%E5%BD%A2%E5%85%89%E6%95%88%E6%9E%9C%EF%BC%9A%E8%AE%A9%E5%8D%A1%E7%89%87%E4%BB%8E%E5%86%85%E9%83%A8%E4%BA%AE%E8%B5%B7%E6%9D%A5%20-%20%E7%99%BD%E4%B8%8A%E8%B3%9E%E4%B8%80&amp;body&#x3D;https%3A%2F%2Fblog.syouiti.com%2F999%2520%25E4%25B8%25AA%25E5%25B0%258F%25E6%258A%2580%25E5%25B7%25A7%25EF%25BC%258C%25E8%25AE%25A9%25E4%25BD%25A0%2520Vibe%2520%25E7%259A%2584%25E4%25BA%25A7%25E5%2593%2581%25E6%259B%25B4%25E6%259C%2589%25E8%25B4%25A8%25E6%2584%259F%25EF%25BD%259C034%2520%25E5%2588%2586%25E5%25B1%2582%25E6%25B3%25A2%25E5%25BD%25A2%25E5%2585%2589%25E6%2595%2588%25E6%259E%259C%25EF%25BC%259A%25E8%25AE%25A9%25E5%258D%25A1%25E7%2589%2587%25E4%25BB%258E%25E5%2586%2585%25E9%2583%25A8%25E4%25BA%25AE%25E8%25B5%25B7%25E6%259D%25A5%2F" aria-label="分享文章: Email" title="分享文章: Email"><span class="share-item__icon ui-icon"><img class="lazy"  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/social/a1b00e20f425d.svg" onerror="this.onerror&#x3D;null;this.src&#x3D;&quot;&#x2F;images&#x2F;stellar-error.491ee870f4940739.svg&quot;" /></span></a></div>
+      <div class="share-qrcode" id="share-qrcode" style="opacity:0;height:0"><img class="lazy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAAaADAAQAAAABAAAAAQAAAADa6r/EAAAAC0lEQVQIHWNgAAIAAAUAAY27m/MAAAAASUVORK5CYII=" data-src="https://api.qrserver.com/v1/create-qr-code/?size=256x256&amp;data=https%3A%2F%2Fblog.syouiti.com%2F999%2520%25E4%25B8%25AA%25E5%25B0%258F%25E6%258A%2580%25E5%25B7%25A7%25EF%25BC%258C%25E8%25AE%25A9%25E4%25BD%25A0%2520Vibe%2520%25E7%259A%2584%25E4%25BA%25A7%25E5%2593%2581%25E6%259B%25B4%25E6%259C%2589%25E8%25B4%25A8%25E6%2584%259F%25EF%25BD%259C034%2520%25E5%2588%2586%25E5%25B1%2582%25E6%25B3%25A2%25E5%25BD%25A2%25E5%2585%2589%25E6%2595%2588%25E6%259E%259C%25EF%25BC%259A%25E8%25AE%25A9%25E5%258D%25A1%25E7%2589%2587%25E4%25BB%258E%25E5%2586%2585%25E9%2583%25A8%25E4%25BA%25AE%25E8%25B5%25B7%25E6%259D%25A5%2F" onerror="this.onerror&#x3D;null;this.src&#x3D;&quot;&#x2F;images&#x2F;stellar-error.491ee870f4940739.svg&quot;"/></div>
+    </div>
+  </div>
+
+<div class="article-footer slide-up">
+    <section id="license">
+      <div class="header"><span>许可协议</span></div>
+      <div class="body"><p>本文采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">署名-非商业性使用-相同方式共享 4.0 国际</a> 许可协议，转载请注明出处。</p>
+</div>
+    </section></div>
+
+<div class="related-wrap slide-up" id="read-next"><section class="body"><div class="item" id="prev"></div><div class="item" id="next"><div class="note">较早文章 <svg class="icon" viewBox="0 0 1 1" data-icon="default:arrow-right" aria-hidden="true"></svg></div><a href="/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C033%20%E5%A4%8D%E6%9D%82%E5%86%85%E5%AE%B9%E7%9A%84%204%20%E4%B8%AA%E5%B8%83%E5%B1%80%E6%8A%80%E5%B7%A7%EF%BC%9A%E8%AE%A9%E6%8B%A5%E6%8C%A4%E7%9A%84%E7%95%8C%E9%9D%A2%E6%98%BE%E5%87%BA%E7%BB%93%E6%9E%84/">033 复杂内容的 4 个布局技巧：让拥挤的界面显出结构</a></div></section></div>
+
+
+
+
+  <div class="related-wrap md-text slide-up" id="comments">
+    
+    
+    <section class="header cmt-title cap theme">
+      <p>快来参与讨论吧~</p>
+
+    </section>
+    
+    <section class="body cmt-body giscus">
+      
+
+<div class="lazy-icon"></div>
+
+<div id="giscus" data-repo="sy0u1ti/sy0u1ti.github.io" data-repo-id="R_kgDOKbZc8Q" data-category="General" data-category-id="DIC_kwDOKbZc8c4CZ0-1" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="noborder_dark" data-lang="zh-CN" data-loading="lazy" crossorigin="anonymous"></div>
+
+    </section>
+  </div>
+
+
+
+<footer class="page-footer slide-up footnote"><hr><div class="sitemap" style="column-count:2;"><div class="sitemap-group"><span class="fs15">站内</span><a href="&#x2F;">首页</a><a href="&#x2F;archives&#x2F;">归档</a><a href="&#x2F;tags&#x2F;">标签</a><a href="&#x2F;bangumis&#x2F;">番剧</a></div><div class="sitemap-group"><span class="fs15">站外</span><a target="_blank" rel="noopener" href="https:&#x2F;&#x2F;home.syouiti.com">Home</a><a target="_blank" rel="noopener" href="https:&#x2F;&#x2F;github.com&#x2F;sy0u1ti">GitHub</a></div></div><div class="text"><p>记录 AI、效率工具、网络技术与各种折腾。<br>本站由 <a href="/">白上賞一「しらかみしょういち」</a> 创建 · <a target="_blank" rel="noopener" href="https://icp.gov.moe/?keyword=20244469">萌ICP备20244469号</a></p>
+</div></footer>
+</main>
+<aside data-stellar-runtime-region id="rightbar-region" class="site-region site-region--rightbar" data-region="rightbar" aria-label="Rightbar"><div class="site-region__surface ui-drawer-surface"><div class="site-region__viewport"><div class="widgets widget-stack widget-stack--rightbar widget-stack--rightbar"><div class="widget-instance widget-instance--toc" data-widget-id="rightbar:1:toc" data-presentation="rightbar">
+
+
+<widget class="widget-wrapper slide-up toc" id="data-toc" collapse="false">
+  
+    <div class="widget-header dis-select">
+      <span class="name">本文目录</span>
+      <button type="button" class="cap-action ui-interactive card-hover card-hover--spotlight" data-shell-action="toggle-toc" aria-label="Toggle table of contents" aria-pressed="false"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></span></button>
+    </div>
+  
+  <div class="widget-body"><ol class="toc ui-collection-adapter"><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#1-%E5%85%89%E5%88%86%E6%88%90%E5%93%AA%E5%87%A0%E5%B1%82"><span class="toc-text">1. 光分成哪几层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#2-%E8%B7%9D%E8%BE%B9%E7%BC%98%E7%9A%84%E6%B7%B1%E5%BA%A6%EF%BC%9A%E5%88%AB%E7%94%A8%E5%9C%86%E8%A7%92%E7%9F%A9%E5%BD%A2%E7%9A%84%E7%9C%9F%E5%AE%9E%E8%B7%9D%E7%A6%BB"><span class="toc-text">2. 距边缘的深度：别用圆角矩形的真实距离</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#3-%E8%BF%90%E8%A1%8C%E6%96%B9%E5%BC%8F%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%97%B6%E9%92%9F%EF%BC%8C%E5%BE%AA%E7%8E%AF%E9%97%AD%E5%90%88"><span class="toc-text">3. 运行方式：一个时钟，循环闭合</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#4-%E5%85%AD%E5%A5%97%E8%B0%83%E8%89%B2%E6%9D%BF"><span class="toc-text">4. 六套调色板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#5-%E5%86%85%E5%AE%B9%E4%B8%8E%E5%8D%A1%E7%89%87%EF%BC%9A%E5%85%89%E5%9C%A8%E4%B8%8B%E9%9D%A2%EF%BC%8C%E5%86%85%E5%AE%B9%E5%9C%A8%E4%B8%8A%E9%9D%A2"><span class="toc-text">5. 内容与卡片：光在下面，内容在上面</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#6-%E6%B7%B1%E8%89%B2%E4%B8%8E%E6%B5%85%E8%89%B2"><span class="toc-text">6. 深色与浅色</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#7-%E8%AE%BE%E7%BD%AE%E9%9D%A2%E6%9D%BF"><span class="toc-text">7. 设置面板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#8-%E4%BF%9D%E6%8C%81%E4%BD%8E%E6%88%90%E6%9C%AC%E4%B8%8E%E9%99%8D%E7%BA%A7"><span class="toc-text">8. 保持低成本与降级</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E6%A3%80%E6%9F%A5%E6%B8%85%E5%8D%95"><span class="toc-text">检查清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link ui-interactive" href="#%E8%B4%A8%E6%84%9F%E6%9D%A5%E8%87%AA%E5%8F%AF%E8%A7%A3%E9%87%8A%E7%9A%84%E7%BB%86%E8%8A%82"><span class="toc-text">质感来自可解释的细节</span></a></li></ol></div>
+  <div class="widget-footer"><a class="top ui-interactive" onclick="util.scrollTop()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="M20.536 3.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464" opacity=".5"/><path fill="currentColor" d="M9.53 12.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 9.56z"/><path fill="currentColor" d="M9.53 16.03a.75.75 0 0 1-1.06-1.06l3-3a.75.75 0 0 1 1.06 0l3 3a.75.75 0 1 1-1.06 1.06L12 13.56z"/></svg></span><span>回到顶部</span></a><a class="buttom ui-interactive" onclick="util.scrollComment()"><span class="ui-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="currentColor" d="m13.629 20.472l-.542.916c-.483.816-1.69.816-2.174 0l-.542-.916c-.42-.71-.63-1.066-.968-1.262c-.338-.197-.763-.204-1.613-.219c-1.256-.021-2.043-.098-2.703-.372a5 5 0 0 1-2.706-2.706C2 14.995 2 13.83 2 11.5v-1c0-3.273 0-4.91.737-6.112a5 5 0 0 1 1.65-1.651C5.59 2 7.228 2 10.5 2h3c3.273 0 4.91 0 6.113.737a5 5 0 0 1 1.65 1.65C22 5.59 22 7.228 22 10.5v1c0 2.33 0 3.495-.38 4.413a5 5 0 0 1-2.707 2.706c-.66.274-1.447.35-2.703.372c-.85.015-1.275.022-1.613.219c-.338.196-.548.551-.968 1.262" opacity=".5"/><path fill="currentColor" d="M7.25 9A.75.75 0 0 1 8 8.25h8a.75.75 0 0 1 0 1.5H8A.75.75 0 0 1 7.25 9m0 3.5a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1-.75-.75"/></svg></span><span>参与讨论</span></a></div>
+</widget>
+
+
+</div></div></div></div></aside>
+</div><button type="button" class="site-scrim" data-shell-action="dismiss-drawer" aria-label="Close navigation" tabindex="-1"></button><div data-stellar-runtime-region class="site-dock" role="group" aria-label="Layout panels">
+  <button type="button" class="site-dock__button site-dock__button--rightbar ui-interactive" aria-label="Open rightbar" aria-controls="rightbar-region" aria-expanded="false" data-shell-action="toggle-rightbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+  </button>
+  <button type="button" class="site-dock__button site-dock__button--leftbar ui-interactive" aria-label="Open leftbar" aria-controls="leftbar-region" aria-expanded="false" data-shell-action="toggle-leftbar-drawer">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 11c0-3.771 0-5.657 1.172-6.828C4.343 3 6.229 3 10 3h4c3.771 0 5.657 0 6.828 1.172C22 5.343 22 7.229 22 11v2c0 3.771 0 5.657-1.172 6.828C19.657 21 17.771 21 14 21h-4c-3.771 0-5.657 0-6.828-1.172C2 18.657 2 16.771 2 13z"/><path id="sep" stroke-linecap="round" d="M5.5 10h6m-5 4h4m4.5 7V3"/></g></svg>
+  </button>
+</div>
+
+<dialog data-stellar-runtime-region class="search-dialog" id="site-search-dialog" aria-labelledby="site-search-title">
+  <div class="search-dialog__panel search-wrapper" id="site-search-wrapper" searching="false">
+    <div class="search-dialog__header">
+      <div class="search-form" role="search">
+        <span class="search-button" aria-hidden="true"><svg t="1705074644177" viewBox="0 0 1025 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1560" width="200" height="200"><path d="M1008.839137 935.96571L792.364903 719.491476a56.783488 56.783488 0 0 0-80.152866 0 358.53545 358.53545 0 1 1 100.857314-335.166073 362.840335 362.840335 0 0 1-3.689902 170.145468 51.248635 51.248635 0 1 0 99.217358 26.444296 462.057693 462.057693 0 1 0-158.255785 242.303546l185.930047 185.725053a51.248635 51.248635 0 0 0 72.568068 0 51.248635 51.248635 0 0 0 0-72.978056z" p-id="1561"></path><path d="M616.479587 615.969233a50.428657 50.428657 0 0 0-61.498362-5.534852 174.655348 174.655348 0 0 1-177.525271 3.484907 49.403684 49.403684 0 0 0-58.833433 6.76482l-3.074918 2.869923a49.403684 49.403684 0 0 0 8.609771 78.10292 277.767601 277.767601 0 0 0 286.992355-5.739847 49.403684 49.403684 0 0 0 8.404776-76.667958z" p-id="1562"></path></svg></span>
+        <input type="search" class="search-input" id="site-search-input" aria-labelledby="site-search-title" placeholder="搜索">
+      </div>
+      <button type="button" class="search-dialog__close" data-shell-action="close-search" aria-label="关闭搜索">×</button>
+    </div>
+    
+      <div class="search-dialog__scope" role="radiogroup" aria-labelledby="site-search-title" hidden>
+        <label class="search-dialog__scope-option" data-search-scope-option="all">
+          <input class="ui-radio" type="radio" name="site-search-scope" value="all">
+          <span>全站</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="blog" hidden>
+          <input class="ui-radio" type="radio" name="site-search-scope" value="blog">
+          <span>博客</span>
+        </label>
+        <label class="search-dialog__scope-option" data-search-scope-option="current" hidden>
+          <input class="ui-radio" type="radio" name="site-search-scope" value="current">
+          <span data-search-scope-current-label></span>
+        </label>
+      </div>
+    
+    <h2 class="search-dialog__title" id="site-search-title">站内搜索</h2>
+    <div class="search-result" id="site-search-result"></div>
+    <div class="search-no-result">没有找到内容！</div>
+  </div>
+</dialog>
+</div><div class="site-scripts">
+<script data-stellar-script="core" src="/js/stellar-icons.js?v=2a11bebd1b4bc4d3"></script>
+
+<script data-stellar-script="defines">
+  window.canonical = window.stellarClientData.canonical;
+  const ctx = window.stellarClientData.ctx;
+  window.canonical.param = {permalink: "https://blog.syouiti.com/999%20%E4%B8%AA%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%8C%E8%AE%A9%E4%BD%A0%20Vibe%20%E7%9A%84%E4%BA%A7%E5%93%81%E6%9B%B4%E6%9C%89%E8%B4%A8%E6%84%9F%EF%BD%9C034%20%E5%88%86%E5%B1%82%E6%B3%A2%E5%BD%A2%E5%85%89%E6%95%88%E6%9E%9C%EF%BC%9A%E8%AE%A9%E5%8D%A1%E7%89%87%E4%BB%8E%E5%86%85%E9%83%A8%E4%BA%AE%E8%B5%B7%E6%9D%A5/", checklink: ctx.services.video.js};
+  ctx.date_suffix = {"just":"刚刚","min":"分钟前","hour":"小时前","day":"天前"};
+  if (ctx.search) Object.assign(ctx.search, {"more":"更多","no_more":"没有更多了"});
+  const def = window.stellarClientData.def;
+  window.ctx = ctx;
+  window.def = def;
+</script>
+
+
+<!-- core: 迁移期 DOM/资源兼容工具；Extension 注册与生命周期由 ESM runtime 所有 -->
+<script data-stellar-script="core" src="/js/utils.js?v=2.0.0"></script>
+<script data-stellar-script="core" src="/js/main.js?v=2.0.0" defer></script>
+<script data-stellar-script="core" defer src="/js/profile.js?v=2.0.0"></script>
+
+
+
+
+
+<script data-stellar-script="core" type="application/json" id="stellar-runtime-config">{"version":1,"root":"/","policy":{"cache":{"enabled":true,"defaultTtl":3600,"ttl":{"giscus":600,"waline":600,"artalk":600,"memos":600,"memos-user":86400,"sites":86400,"friends":86400,"friends_and_posts":86400,"siteinfo":86400},"maxEntries":200},"request":{"retries":2,"timeoutMs":5000,"idleTimeoutMs":3000,"maxCacheEntryBytes":204800},"features":{"codeCopyToastMs":2500},"providers":{"linkPrefetch":"flying_pages","lightbox":"fancybox","diagrams":"mermaid"}},"extensions":[{"id":"pin-slider","module":"/js/runtime/extensions/pin-slider.js","scope":"region","when":{"selector":".pin-slider"},"config":{}},{"id":"page-controls","module":"/js/runtime/extensions/page-controls.js","scope":"region","when":{"always":true},"config":{"highlight":"/js/search/highlight.js","tagtree":"/js/tagtree.js"}},{"id":"partial-navigation","module":"/js/runtime/extensions/partial-navigation.js","scope":"document","when":{"always":true},"config":{}},{"id":"color-scheme-switch","module":"/js/runtime/extensions/color-scheme-switch.js","scope":"document","when":{"always":true},"config":{"messages":{"light":"切换到浅色模式","dark":"切换到深色模式","auto":"切换到跟随系统配色"}}},{"id":"search","module":"/js/runtime/extensions/search.js","scope":"document","when":{"selector":".search-input"},"config":{"provider":"local","options":{"scope":"post","includeContent":true,"cacheTtlSeconds":86400},"assets":{"client":null,"provider":"/js/search/local-search.js","shortcut":"/js/search/shortcut.js"}}},{"id":"hero-parallax","module":"/js/runtime/extensions/hero-parallax.js","scope":"region","when":{"selector":".wiki-hero"},"config":{}},{"id":"hero-effect","module":"/js/runtime/extensions/hero-effect.js","scope":"region","when":{"selector":"canvas[data-hero-effect]"},"config":{}},{"id":"lazy-loading","module":"/js/runtime/extensions/lazy-loading.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/vanilla-lazyload@19.1/dist/lazyload.min.js"}},{"id":"deferred-icons","module":"/js/runtime/extensions/deferred-icons.js","scope":"region","when":{"selector":"svg.icon[data-icon]"},"config":{}},{"id":"dropdown","module":"/js/runtime/extensions/dropdown.js","scope":"region","when":{"selector":"details.dropdown"},"config":{}},{"id":"services","module":"/js/runtime/extensions/services.js","scope":"region","when":{"selector":"#artalk_container, #twikoo_container, #waline_container, .data-service, [class*='ds-'], a[cardlink], a[data-md-link][data-siteinfo-api], .site-card [data-siteinfo-api], .voice\u003eaudio, .video\u003evideo, .chat-file"},"config":{"marked":"https://cdn.jsdelivr.net/npm/marked@13.0.1/lib/marked.umd.min.js"}},{"id":"comments","module":"/js/runtime/extensions/comments.js","scope":"region","when":{"selector":"#comments"},"config":{"provider":"giscus","options":{"data-repo":"sy0u1ti/sy0u1ti.github.io","data-repo-id":"R_kgDOKbZc8Q","data-category":"General","data-category-id":"DIC_kwDOKbZc8c4CZ0-1","data-mapping":"pathname","data-strict":0,"data-reactions-enabled":1,"data-emit-metadata":0,"data-input-position":"bottom","data-theme":"noborder_dark","data-lang":"zh-CN","data-loading":"lazy","crossorigin":"anonymous"},"pageTitle":"034 分层波形光效果：让卡片从内部亮起来","assets":{"js":"https://giscus.app/client.js"}}},{"id":"settings","module":"/js/runtime/extensions/settings.js","scope":"region","when":{"selector":".settings-page"},"config":{}},{"id":"link-prefetch","module":"/js/runtime/extensions/link-prefetch.js","scope":"document","when":{"always":true},"config":{"asset":"https://gcore.jsdelivr.net/npm/flying-pages@2/flying-pages.min.js"}},{"id":"lightbox","module":"/js/runtime/extensions/lightbox.js","scope":"region","when":{"selector":"[data-fancybox]:not(.error), .with-fancybox, .ds-memos, .md-text img:not(.inline):not([class*=\"avatar\"]):not(.cover img), .post-cover img"},"config":{"enabled":true,"selector":".md-text img:not(.inline):not([class*=\"avatar\"]):not(.cover img), .post-cover img","assets":{"localCss":"/css/plugins/fancybox.css","js":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js","css":"https://gcore.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"}}},{"id":"reveal","module":"/js/runtime/extensions/reveal.js","scope":"region","when":{"selector":".slide-up"},"config":{"enabled":true,"duration":500,"interval":60,"distance":10,"blur":4}},{"id":"code-copy","module":"/js/runtime/extensions/code-copy.js","scope":"region","when":{"selector":".code"},"config":{"assets":{"js":"/js/plugins/copycode.js"},"messages":{"label":"复制","copied":"复制成功","denied":"未获得剪贴板权限","unsupported":"当前浏览器不支持剪贴板或页面不是 HTTPS"}}},{"id":"adaptive-text","module":"/js/runtime/extensions/adaptive-text.js","scope":"region","when":{"selector":"[data-text-adaptive]"},"config":{"assets":{"colorJs":"/js/color.js","js":"/js/plugins/adaptive-text.js"}}},{"id":"card-hover","module":"/js/runtime/extensions/card-hover.js","scope":"region","when":{"selector":".card-hover"},"config":{"spotlight":true,"tilt":true,"assets":{"js":"/js/plugins/card-hover.js"}}},{"id":"swiper","module":"/js/runtime/extensions/swiper.js","scope":"region","when":{"selector":"#swiper-api"},"config":{"assets":{"localCss":"/css/plugins/swiper.css","js":"https://unpkg.com/swiper@10.3/swiper-bundle.min.js","css":"https://unpkg.com/swiper@10.3/swiper-bundle.min.css"}}}]}</script>
+<script data-stellar-script="core" type="module" src="/js/runtime/index.js?v=2.0.0&runtime=1"></script>
+
+
+<!-- inject -->
+<script defer src="/js/plugins/reading-progress.js?v=20260823j"></script>
+
+<script data-stellar-script="core" defer src="/js/navigation-init.js?v=2.0.0"></script>
+</div></body></html>
+
